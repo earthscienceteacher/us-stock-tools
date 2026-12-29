@@ -357,87 +357,7 @@
     };
   }
 
-  /**
-   * 4. ETF(QLD/QQQ, SCHD, SCHG) 추가매수 시그널 판정 로직 (scripts/update_signal.py 와 동일 규칙)
-   */
-  function evaluateEtfSignal(params) {
-    var p = params || {};
-    var basisTicker = p.basisTicker || 'QQQ';
-    var price = toNum(p.price !== undefined ? p.price : p.qqqPrice, 0);
-    var sma60 = p.sma60 === null || p.sma60 === undefined || p.sma60 === '' ? null : toNum(p.sma60, NaN);
-    var sma120 = p.sma120 === null || p.sma120 === undefined || p.sma120 === '' ? null : toNum(p.sma120, NaN);
-    var sma200 = p.sma200 === null || p.sma200 === undefined || p.sma200 === '' ? null : toNum(p.sma200, NaN);
-    var vix = toNum(p.vix, 0);
-    var fearGreed =
-      p.fearGreed === null || p.fearGreed === undefined || p.fearGreed === ''
-        ? null
-        : toNum(p.fearGreed, NaN);
-    var rsi14 =
-      p.rsi14 === null || p.rsi14 === undefined || p.rsi14 === ''
-        ? null
-        : toNum(p.rsi14, NaN);
-
-    var below60 = Number.isFinite(sma60) && sma60 > 0 && price < sma60;
-    var below120 = Number.isFinite(sma120) && sma120 > 0 && price < sma120;
-    var below200 = Number.isFinite(sma200) && sma200 > 0 && price < sma200;
-
-    var belowLabels = [];
-    if (below60) belowLabels.push('60일');
-    if (below120) belowLabels.push('120일');
-    if (below200) belowLabels.push('200일');
-
-    var maMet = belowLabels.length > 0;
-    var vixMet = vix >= 20;
-    var fgMet = Number.isFinite(fearGreed) && fearGreed <= 45;
-    var rsiMet = Number.isFinite(rsi14) && rsi14 <= 40;
-
-    var conditions = [
-      {
-        id: 'ma',
-        title: basisTicker + ' 이동평균선 하회',
-        rule: '60/120/200일선 중 1개 이상 하회',
-        current_value: belowLabels.length + '/3 하회',
-        met: maMet,
-        detail: maMet
-          ? belowLabels.join('/') + ' 이동평균선 하회 (' + belowLabels.length + '/3개)'
-          : '60/120/200일 이동평균선 모두 상회'
-      },
-      {
-        id: 'vix',
-        title: 'VIX 공포지수 20 이상',
-        rule: 'VIX ≥ 20',
-        current_value: vix.toFixed(2),
-        met: vixMet,
-        detail: vixMet
-          ? 'VIX ' + vix.toFixed(2) + ' (변동성 확대 구간 ≥ 20)'
-          : 'VIX ' + vix.toFixed(2) + ' (안정 구간 < 20)'
-      },
-      {
-        id: 'fear_greed',
-        title: 'CNN 공포·탐욕 지수 Fear 구간',
-        rule: 'Fear & Greed ≤ 45',
-        current_value: Number.isFinite(fearGreed) ? fearGreed.toFixed(1) : 'N/A',
-        met: fgMet,
-        detail: !Number.isFinite(fearGreed)
-          ? 'CNN 공포·탐욕 지수 일시 조회 불가'
-          : fgMet
-            ? '점수 ' + fearGreed.toFixed(1) + ' (Fear 구간 ≤ 45)'
-            : '점수 ' + fearGreed.toFixed(1) + ' (45 초과)'
-      },
-      {
-        id: 'rsi14',
-        title: basisTicker + ' RSI(14) 40 이하',
-        rule: 'Wilder RSI(14) ≤ 40',
-        current_value: Number.isFinite(rsi14) ? rsi14.toFixed(2) : 'N/A',
-        met: rsiMet,
-        detail: !Number.isFinite(rsi14)
-          ? 'RSI(14) 데이터 부족'
-          : rsiMet
-            ? 'RSI(14) ' + rsi14.toFixed(2) + ' (과매도 근접 ≤ 40)'
-            : 'RSI(14) ' + rsi14.toFixed(2) + ' (40 초과)'
-      }
-    ];
-
+  function finalizeSignal(conditions, extra) {
     var metCount = conditions.reduce(function (acc, item) {
       return acc + (item.met ? 1 : 0);
     }, 0);
@@ -456,20 +376,293 @@
       signalLabelKo = '관망 · 주의 구간';
     }
 
-    return {
-      basis_ticker: basisTicker,
+    var result = {
       conditions: conditions,
       met_count: metCount,
       threshold: 2,
       signal: isBuy,
       signal_code: isBuy ? 'BUY' : 'HOLD',
       signal_level: signalLevel,
-      signal_label_ko: signalLabelKo,
+      signal_label_ko: signalLabelKo
+    };
+    if (extra) {
+      Object.keys(extra).forEach(function (k) {
+        result[k] = extra[k];
+      });
+    }
+    return result;
+  }
+
+  function optNum(val) {
+    if (val === null || val === undefined || val === '') return null;
+    var n = Number(val);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  /**
+   * 4A. QLD (QQQ 기준) — 변동성·공포 역발상 전략
+   */
+  function evaluateQldSignal(params) {
+    var p = params || {};
+    var price = toNum(p.price !== undefined ? p.price : p.qqqPrice, 0);
+    var sma60 = optNum(p.sma60);
+    var sma120 = optNum(p.sma120);
+    var sma200 = optNum(p.sma200);
+    var vix = toNum(p.vix, 0);
+    var fearGreed = optNum(p.fearGreed);
+    var rsi14 = optNum(p.rsi14);
+
+    var below60 = sma60 !== null && sma60 > 0 && price < sma60;
+    var below120 = sma120 !== null && sma120 > 0 && price < sma120;
+    var below200 = sma200 !== null && sma200 > 0 && price < sma200;
+
+    var belowLabels = [];
+    if (below60) belowLabels.push('60일');
+    if (below120) belowLabels.push('120일');
+    if (below200) belowLabels.push('200일');
+
+    var maMet = belowLabels.length > 0;
+    var vixMet = vix >= 20;
+    var fgMet = fearGreed !== null && fearGreed <= 45;
+    var rsiMet = rsi14 !== null && rsi14 <= 40;
+
+    var conditions = [
+      {
+        id: 'ma',
+        chip_label: '이평선',
+        title: 'QQQ 이동평균선 하회',
+        rule: '60/120/200일선 중 1개 이상 하회',
+        current_value: belowLabels.length + '/3 하회',
+        met: maMet,
+        detail: maMet
+          ? belowLabels.join('/') + ' 이동평균선 하회 (' + belowLabels.length + '/3개)'
+          : '60/120/200일 이동평균선 모두 상회'
+      },
+      {
+        id: 'vix',
+        chip_label: 'VIX',
+        title: 'VIX 공포지수 20 이상',
+        rule: 'VIX ≥ 20',
+        current_value: vix.toFixed(2),
+        met: vixMet,
+        detail: vixMet
+          ? 'VIX ' + vix.toFixed(2) + ' (변동성 확대 구간 ≥ 20)'
+          : 'VIX ' + vix.toFixed(2) + ' (안정 구간 < 20)'
+      },
+      {
+        id: 'fear_greed',
+        chip_label: '공탐',
+        title: 'CNN 공포·탐욕 지수 Fear 구간',
+        rule: 'Fear & Greed ≤ 45',
+        current_value: fearGreed !== null ? fearGreed.toFixed(1) : 'N/A',
+        met: fgMet,
+        detail: fearGreed === null
+          ? 'CNN 공포·탐욕 지수 일시 조회 불가'
+          : fgMet
+            ? '점수 ' + fearGreed.toFixed(1) + ' (Fear 구간 ≤ 45)'
+            : '점수 ' + fearGreed.toFixed(1) + ' (45 초과)'
+      },
+      {
+        id: 'rsi14',
+        chip_label: 'RSI',
+        title: 'QQQ RSI(14) 40 이하',
+        rule: 'Wilder RSI(14) ≤ 40',
+        current_value: rsi14 !== null ? rsi14.toFixed(2) : 'N/A',
+        met: rsiMet,
+        detail: rsi14 === null
+          ? 'RSI(14) 데이터 부족'
+          : rsiMet
+            ? 'RSI(14) ' + rsi14.toFixed(2) + ' (과매도 근접 ≤ 40)'
+            : 'RSI(14) ' + rsi14.toFixed(2) + ' (40 초과)'
+      }
+    ];
+
+    return finalizeSignal(conditions, {
+      etf_id: 'QLD',
+      basis_ticker: 'QQQ',
       below_sma60: below60,
       below_sma120: below120,
       below_sma200: below200,
       below_ma_count: belowLabels.length
-    };
+    });
+  }
+
+  /**
+   * 4B. SCHD — 배당수익률·저평가 가치 전략
+   */
+  function evaluateSchdSignal(params) {
+    var p = params || {};
+    var price = toNum(p.price, 0);
+    var sma200 = optNum(p.sma200);
+    var ttmYieldPct = optNum(p.ttmYieldPct);
+    var drawdown52wPct = optNum(p.drawdown52wPct);
+    var rsi14 = optNum(p.rsi14);
+
+    var below200 = sma200 !== null && sma200 > 0 && price < sma200;
+    var sma200Diff = sma200 !== null && sma200 > 0 ? ((price - sma200) / sma200) * 100 : null;
+    var yieldMet = ttmYieldPct !== null && ttmYieldPct >= 3.7;
+    var ddMet = drawdown52wPct !== null && drawdown52wPct <= -7.0;
+    var rsiMet = rsi14 !== null && rsi14 <= 40.0;
+
+    function signedPct(v) {
+      return (v > 0 ? '+' : '') + v.toFixed(2) + '%';
+    }
+
+    var conditions = [
+      {
+        id: 'ttm_yield',
+        chip_label: '배당률',
+        title: 'TTM 배당수익률 3.7% 이상',
+        rule: '최근 1년 배당수익률 ≥ 3.7%',
+        current_value: ttmYieldPct !== null ? ttmYieldPct.toFixed(2) + '%' : 'N/A',
+        met: yieldMet,
+        detail: ttmYieldPct === null
+          ? '배당 데이터 부족'
+          : yieldMet
+            ? 'TTM 배당률 ' + ttmYieldPct.toFixed(2) + '% (고배당 매력 구간 ≥ 3.7%)'
+            : 'TTM 배당률 ' + ttmYieldPct.toFixed(2) + '% (3.7% 미만)'
+      },
+      {
+        id: 'sma200',
+        chip_label: '200일선',
+        title: 'SCHD 200일 이동평균선 하회',
+        rule: '종가 < 200일선 (장기 평균 저평가)',
+        current_value: sma200Diff !== null ? signedPct(sma200Diff) : 'N/A',
+        met: below200,
+        detail: sma200 === null || sma200Diff === null
+          ? '200일 이동평균선 데이터 부족'
+          : below200
+            ? '200일선($' + sma200.toFixed(2) + ') 대비 ' + signedPct(sma200Diff) + ' 하회'
+            : '200일선($' + sma200.toFixed(2) + ') 대비 ' + signedPct(sma200Diff) + ' 상회'
+      },
+      {
+        id: 'drawdown_52w',
+        chip_label: '고점낙폭',
+        title: '52주 고점 대비 -7% 이상 조정',
+        rule: '52주 고점 대비 낙폭 ≤ -7.0%',
+        current_value: drawdown52wPct !== null ? drawdown52wPct.toFixed(2) + '%' : 'N/A',
+        met: ddMet,
+        detail: drawdown52wPct === null
+          ? '52주 고점 데이터 부족'
+          : ddMet
+            ? '52주 고점 대비 ' + drawdown52wPct.toFixed(2) + '% (유의미한 눌림목 ≤ -7%)'
+            : '52주 고점 대비 ' + drawdown52wPct.toFixed(2) + '% (-7% 미달)'
+      },
+      {
+        id: 'rsi14',
+        chip_label: 'RSI',
+        title: 'SCHD RSI(14) 40 이하',
+        rule: 'Wilder RSI(14) ≤ 40',
+        current_value: rsi14 !== null ? rsi14.toFixed(2) : 'N/A',
+        met: rsiMet,
+        detail: rsi14 === null
+          ? 'RSI(14) 데이터 부족'
+          : rsiMet
+            ? 'RSI(14) ' + rsi14.toFixed(2) + ' (단기 과매도 ≤ 40)'
+            : 'RSI(14) ' + rsi14.toFixed(2) + ' (40 초과)'
+      }
+    ];
+
+    return finalizeSignal(conditions, {
+      etf_id: 'SCHD',
+      basis_ticker: 'SCHD',
+      below_sma200: below200
+    });
+  }
+
+  /**
+   * 4C. SCHG — 미국 대형 성장주 추세 눌림목 전략
+   */
+  function evaluateSchgSignal(params) {
+    var p = params || {};
+    var price = toNum(p.price, 0);
+    var sma60 = optNum(p.sma60);
+    var sma120 = optNum(p.sma120);
+    var drawdown52wPct = optNum(p.drawdown52wPct);
+    var fearGreed = optNum(p.fearGreed);
+    var rsi14 = optNum(p.rsi14);
+
+    var below60 = sma60 !== null && sma60 > 0 && price < sma60;
+    var below120 = sma120 !== null && sma120 > 0 && price < sma120;
+    var midLabels = [];
+    if (below60) midLabels.push('60일');
+    if (below120) midLabels.push('120일');
+
+    var maMidMet = midLabels.length > 0;
+    var ddMet = drawdown52wPct !== null && drawdown52wPct <= -10.0;
+    var fgMet = fearGreed !== null && fearGreed <= 45.0;
+    var rsiMet = rsi14 !== null && rsi14 <= 42.0;
+
+    var conditions = [
+      {
+        id: 'ma_mid',
+        chip_label: '60/120선',
+        title: 'SCHG 60/120일 이동평균선 하회',
+        rule: '60일 또는 120일선 하회 (중기 추세 눌림)',
+        current_value: midLabels.length + '/2 하회',
+        met: maMidMet,
+        detail: maMidMet
+          ? midLabels.join('/') + ' 이동평균선 하회 (' + midLabels.length + '/2개)'
+          : '60일·120일 이동평균선 모두 상회'
+      },
+      {
+        id: 'drawdown_52w',
+        chip_label: '고점낙폭',
+        title: '52주 고점 대비 -10% 이상 조정',
+        rule: '52주 고점 대비 낙폭 ≤ -10.0%',
+        current_value: drawdown52wPct !== null ? drawdown52wPct.toFixed(2) + '%' : 'N/A',
+        met: ddMet,
+        detail: drawdown52wPct === null
+          ? '52주 고점 데이터 부족'
+          : ddMet
+            ? '52주 고점 대비 ' + drawdown52wPct.toFixed(2) + '% (조정장 진입 ≤ -10%)'
+            : '52주 고점 대비 ' + drawdown52wPct.toFixed(2) + '% (-10% 미달)'
+      },
+      {
+        id: 'fear_greed',
+        chip_label: '공탐',
+        title: 'CNN 공포·탐욕 지수 Fear 구간',
+        rule: 'Fear & Greed ≤ 45',
+        current_value: fearGreed !== null ? fearGreed.toFixed(1) : 'N/A',
+        met: fgMet,
+        detail: fearGreed === null
+          ? 'CNN 공포·탐욕 지수 일시 조회 불가'
+          : fgMet
+            ? '점수 ' + fearGreed.toFixed(1) + ' (Fear 구간 ≤ 45)'
+            : '점수 ' + fearGreed.toFixed(1) + ' (45 초과)'
+      },
+      {
+        id: 'rsi14',
+        chip_label: 'RSI',
+        title: 'SCHG RSI(14) 42 이하',
+        rule: 'Wilder RSI(14) ≤ 42',
+        current_value: rsi14 !== null ? rsi14.toFixed(2) : 'N/A',
+        met: rsiMet,
+        detail: rsi14 === null
+          ? 'RSI(14) 데이터 부족'
+          : rsiMet
+            ? 'RSI(14) ' + rsi14.toFixed(2) + ' (1배 성장주 과매도 ≤ 42)'
+            : 'RSI(14) ' + rsi14.toFixed(2) + ' (42 초과)'
+      }
+    ];
+
+    return finalizeSignal(conditions, {
+      etf_id: 'SCHG',
+      basis_ticker: 'SCHG',
+      below_sma60: below60,
+      below_sma120: below120
+    });
+  }
+
+  /**
+   * 4. 통합 ETF 시그널 평가 디스패처 (QLD / SCHD / SCHG)
+   */
+  function evaluateEtfSignal(params) {
+    var p = params || {};
+    var key = String(p.etfId || p.etf_id || 'QLD').toUpperCase();
+    if (key === 'SCHD') return evaluateSchdSignal(p);
+    if (key === 'SCHG') return evaluateSchgSignal(p);
+    return evaluateQldSignal(p);
   }
 
   return {
@@ -478,6 +671,8 @@
     calculateTargetAverageReverse: calculateTargetAverageReverse,
     calculateDividendCompounding: calculateDividendCompounding,
     evaluateEtfSignal: evaluateEtfSignal,
-    evaluateQldSignal: evaluateEtfSignal
+    evaluateQldSignal: evaluateQldSignal,
+    evaluateSchdSignal: evaluateSchdSignal,
+    evaluateSchgSignal: evaluateSchgSignal
   };
 });

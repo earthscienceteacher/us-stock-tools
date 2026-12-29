@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QLD · SCHD · SCHG 추가매수 시그널 체커 (이평선 · VIX · 공포탐욕 · RSI) | 서학툴즈</title>
-  <meta name="description" content="QLD(QQQ 기준), SCHD, SCHG 3대 미국 ETF의 60·120·200일 이동평균선 하회, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, Wilder RSI(14) 40 이하 조건을 매일 자동 점검하고 ETF별 수동 시뮬레이션을 해보세요.">
+  <title>QLD · SCHD · SCHG 맞춤형 추가매수 시그널 체커 (전략별 4대 지표) | 서학툴즈</title>
+  <meta name="description" content="QLD(변동성·공포 역발상), SCHD(TTM 배당률 3.7%+ · 200일선 · -7% 저평가 가치), SCHG(60/120일선 · -10% 추세 눌림목) 등 ETF 성격별 맞춤형 4대 추가매수 시그널을 매일 자동 점검하고 직접 시뮬레이션해 보세요.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="QLD · SCHD · SCHG 추가매수 시그널 체커 &amp; 수동 시뮬레이터 | 서학툴즈">
-  <meta property="og:description" content="QLD(QQQ 기준), SCHD, SCHG 3종 ETF의 4가지 과매도·공포 조건을 한눈에 비교하고 2개 이상 충족 시 추가매수 시그널을 확인하세요.">
+  <meta property="og:title" content="QLD · SCHD · SCHG 맞춤형 추가매수 시그널 체커 | 서학툴즈">
+  <meta property="og:description" content="레버리지(QLD) · 배당성장(SCHD) · 대형성장(SCHG) 각 ETF 성격에 최적화된 4대 조건으로 추가매수 시그널을 판별합니다.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "QLD · SCHD · SCHG 추가매수 시그널 체커",
+    "name": "QLD · SCHD · SCHG 맞춤형 추가매수 시그널 체커",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "inLanguage": "ko-KR",
     "isAccessibleForFree": true,
-    "description": "QLD(QQQ 기준), SCHD, SCHG 3종 미국 ETF의 60/120/200일 이동평균선, VIX, CNN 공포·탐욕 지수, RSI(14) 4대 지표를 점검해 추가매수 시그널을 판별하는 무료 도구"
+    "description": "QLD(변동성 역발상), SCHD(배당수익률·저평가 가치), SCHG(성장주 추세 눌림목) 각 ETF 성격에 맞춘 4대 지표로 추가매수 시그널을 자동 계산하는 무료 도구"
   }
   </script>
   <script type="application/ld+json">
@@ -30,10 +30,18 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "QLD, SCHD, SCHG 각각의 시그널은 어떤 티커 데이터로 계산되나요?",
+        "name": "왜 QLD, SCHD, SCHG의 추가매수 기준을 서로 다르게 설계했나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QLD는 2배 레버리지 왜곡을 피하기 위해 기초지수인 QQQ 일봉을 기준으로 이동평균선과 RSI(14)를 산출하며, SCHD와 SCHG는 각각 SCHD, SCHG 실제 일봉 데이터로 계산합니다. VIX와 CNN 공포·탐욕 지수는 시장 공통 지표로 3종 모두에 동일하게 적용됩니다."
+          "text": "세 ETF는 변동성과 수익 구조가 완전히 다릅니다. 2배 레버리지인 QLD는 VIX와 공포·탐욕 같은 패닉 역발상 지표가 핵심이고, 방어적 배당주인 SCHD는 TTM 배당수익률(3.7%+)과 200일 장기선·-7% 조정이 효과적이며, 1배 성장주인 SCHG는 60/120일 중기 추세 눌림과 -10% 조정·RSI 42 이하가 실전 매수 구간과 잘 맞습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "SCHD의 TTM 배당수익률은 어떻게 계산되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yahoo Finance의 분할 조정된 최근 1년(365일) 분기 배당금 합계(TTM 배당금)를 최신 SCHD 종가로 나누어 산출합니다. 주가가 하락할수록 TTM 배당수익률이 높아지므로 3.7% 이상 구간을 역사적 배당 매력 상단으로 활용합니다."
         }
       },
       {
@@ -41,15 +49,7 @@
         "name": "4가지 조건 중 몇 개 이상 충족되면 추가매수 시그널인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "각 ETF별로 4개 조건(60/120/200일선 하회, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, Wilder RSI(14) 40 이하) 중 2개 이상 충족 시 '추가매수 시그널(signal: true)', 3개 이상 충족 시 '강력 추가매수 시그널' 배지가 표시됩니다."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "데이터는 얼마나 자주 자동 갱신되나요?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "미국 증시 정규장 마감 후인 매주 화~토 오전 7시(KST)에 GitHub Actions 자동 파이프라인이 Yahoo Finance(QQQ, SCHD, SCHG, ^VIX)와 CNN 공포·탐욕 지수 데이터를 수집해 갱신합니다."
+          "text": "각 ETF별 고유 4대 조건 중 2개 이상 충족 시 '추가매수 시그널(signal: true)', 3개 이상 충족 시 '강력 추가매수 시그널' 배지가 표시됩니다."
         }
       }
     ]
@@ -79,15 +79,14 @@
       <nav class="breadcrumb" aria-label="현재 위치">
         <a href="index.html">홈</a>
         <span>/</span>
-        <span>QLD · SCHD · SCHG 추가매수 시그널 체커</span>
+        <span>QLD · SCHD · SCHG 맞춤형 시그널 체커</span>
       </nav>
 
       <section class="page-hero">
-        <h1>QLD · SCHD · SCHG 추가매수 시그널 체커</h1>
+        <h1>QLD · SCHD · SCHG 맞춤형 추가매수 시그널 체커</h1>
         <p>
-          서학개미 핵심 3대 ETF(<strong>QLD</strong> · <strong>SCHD</strong> · <strong>SCHG</strong>)의 이동평균선·RSI(14)와
-          시장 공포 지표(VIX · CNN 공포·탐욕 지수)를 매일 자동 비교합니다.
-          각 ETF별로 4개 조건 중 <strong>2개 이상 충족</strong> 시 추가매수 시그널이 활성화됩니다.
+          레버리지(<strong>QLD</strong>) · 배당성장(<strong>SCHD</strong>) · 대형성장(<strong>SCHG</strong>)은
+          변동성과 저평가 기준이 다릅니다. 각 ETF 성격에 최적화된 <strong>전용 4대 지표 중 2개 이상 충족</strong> 시 추가매수 시그널을 표시합니다.
         </p>
       </section>
 
@@ -95,14 +94,14 @@
       <section class="signal-banner" aria-labelledby="compare-3etf-heading">
         <div class="signal-banner-top">
           <div class="signal-banner-title">
-            <h2 id="compare-3etf-heading">3종 ETF 시그널 한눈에 비교</h2>
+            <h2 id="compare-3etf-heading">3종 ETF 전략별 시그널 비교</h2>
             <span id="summary-signal-badge" class="badge badge-neutral">불러오는 중...</span>
           </div>
           <div class="signal-meta" id="live-signal-updated">데이터 로드 중...</div>
         </div>
 
         <div class="etf-signal-grid" id="compare-etf-cards">
-          <!-- JS로 클릭 가능한 QLD, SCHD, SCHG 비교 카드 렌더링 -->
+          <!-- JS로 클릭 가능한 QLD, SCHD, SCHG 전략별 카드 렌더링 -->
         </div>
       </section>
 
@@ -111,121 +110,138 @@
         <div class="signal-banner-top">
           <div>
             <div class="tab-group" role="tablist" aria-label="ETF 선택" style="margin-bottom: 10px;">
-              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-etf-tab="QLD">QLD (QQQ 기준)</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-etf-tab="SCHD">SCHD (배당성장)</button>
-              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-etf-tab="SCHG">SCHG (대형성장)</button>
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-etf-tab="QLD">QLD · 변동성 역발상</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-etf-tab="SCHD">SCHD · 배당·가치 저평가</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-etf-tab="SCHG">SCHG · 성장주 눌림목</button>
             </div>
             <div class="signal-banner-title">
               <h2 id="live-signal-heading">QLD (나스닥100 2배) 상세 시그널</h2>
+              <span id="live-strategy-pill" class="strategy-pill">변동성 역발상</span>
               <span id="live-signal-badge" class="badge badge-neutral">불러오는 중...</span>
             </div>
-            <div class="signal-meta mt-12" id="live-etf-desc" style="margin-top: 4px;">기준 티커 지표를 불러오는 중입니다.</div>
+            <div class="signal-meta" id="live-etf-desc" style="margin-top: 6px;">기준 티커 지표를 불러오는 중입니다.</div>
           </div>
         </div>
 
-        <div class="kpi-grid">
-          <div class="kpi-card">
-            <div class="kpi-label"><span id="live-ticker-label">QQQ</span> 종가 (<span id="live-price-date">-</span>)</div>
-            <div class="kpi-value num" id="live-etf-price">-</div>
-            <div class="kpi-sub" id="live-etf-chg">전일 대비 -</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">VIX 공포지수</div>
-            <div class="kpi-value num" id="live-vix-val">-</div>
-            <div class="kpi-sub" id="live-vix-chg">기준: 20 이상</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label">CNN 공포·탐욕 지수</div>
-            <div class="kpi-value num" id="live-fg-val">-</div>
-            <div class="kpi-sub" id="live-fg-rating">기준: 45 이하</div>
-          </div>
-          <div class="kpi-card">
-            <div class="kpi-label"><span id="live-rsi-ticker-label">QQQ</span> Wilder RSI(14)</div>
-            <div class="kpi-value num" id="live-rsi-val">-</div>
-            <div class="kpi-sub">기준: 40 이하</div>
-          </div>
-        </div>
+        <!-- 선택 ETF 전용 4대 KPI 카드 -->
+        <div class="kpi-grid" id="live-kpi-grid"></div>
 
-        <div class="condition-grid" id="live-conditions-grid">
-          <!-- JS로 4개 조건 카드 렌더링 -->
-        </div>
+        <!-- 선택 ETF 전용 4대 조건 체크리스트 -->
+        <div class="condition-grid" id="live-conditions-grid"></div>
 
+        <!-- 하단 이동평균/52주 고점 + 시각 게이지 -->
         <div class="card mt-16" style="padding: 16px; background: var(--surface-elevated);">
           <div class="flex-between">
             <div>
-              <strong style="font-size: 0.92rem;" id="live-ma-title">QQQ 이동평균선 괴리율 상세</strong>
+              <strong style="font-size: 0.92rem;" id="live-ma-title">QQQ 이동평균선 · 52주 고점 상세</strong>
               <div class="ma-pills" id="live-ma-pills"></div>
             </div>
-            <div id="live-fg-gauge" style="min-width: 200px;"></div>
+            <div id="live-visual-side" style="min-width: 210px;"></div>
           </div>
         </div>
       </section>
 
-      <!-- 수동 입력 시뮬레이터 -->
+      <!-- ETF별 동적 수동 입력 시뮬레이터 -->
       <section class="card content-section" aria-labelledby="sim-heading">
         <div class="flex-between">
           <div>
-            <h2 class="card-title" id="sim-heading">수동 입력 시그널 시뮬레이터 (<span id="sim-etf-name">QLD · QQQ 기준</span>)</h2>
-            <p class="card-subtitle" style="margin-bottom: 0;">현재 선택된 ETF의 장중 주가나 가상 하락장 수치를 직접 입력해 시그널 변화를 테스트해 보세요.</p>
+            <h2 class="card-title" id="sim-heading">수동 입력 시그널 시뮬레이터 (<span id="sim-etf-name">QLD · 변동성 역발상</span>)</h2>
+            <p class="card-subtitle" style="margin-bottom: 0;" id="sim-etf-subtitle">선택한 ETF 전용 4대 지표를 직접 입력해 매수 시그널 변화를 테스트해 보세요.</p>
           </div>
           <div class="preset-row" style="margin-bottom: 0;">
-            <button type="button" class="preset-btn" id="sim-load-live">선택 ETF 최신값 불러오기</button>
-            <button type="button" class="preset-btn" data-sim-preset="crash">급락장 시뮬레이션</button>
-            <button type="button" class="preset-btn" data-sim-preset="pullback">단기 조정(2개 충족)</button>
-            <button type="button" class="preset-btn" data-sim-preset="calm">평온한 상승장</button>
+            <button type="button" class="preset-btn" id="sim-load-live">최신값 불러오기</button>
+            <button type="button" class="preset-btn" data-sim-preset="strong">강력 매수(4/4)</button>
+            <button type="button" class="preset-btn" data-sim-preset="buy2">조정 매수(2/4)</button>
+            <button type="button" class="preset-btn" data-sim-preset="calm">평온장(0/4)</button>
           </div>
         </div>
 
         <div class="calc-layout mt-16">
-          <div class="form-grid two-col">
+          <!-- QLD 전용 입력 -->
+          <div id="sim-inputs-QLD" class="form-grid two-col">
             <div class="field">
-              <label for="sim-price"><span class="sim-ticker-txt">QQQ</span> 현재가 ($)</label>
-              <div class="input-wrap has-prefix">
-                <span class="input-prefix">$</span>
-                <input type="number" id="sim-price" step="0.01" value="650">
-              </div>
+              <label for="sim-qld-price">QQQ 현재가 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-qld-price" step="0.01" value="677"></div>
             </div>
             <div class="field">
-              <label for="sim-sma60"><span class="sim-ticker-txt">QQQ</span> 60일 이평선 ($)</label>
-              <div class="input-wrap has-prefix">
-                <span class="input-prefix">$</span>
-                <input type="number" id="sim-sma60" step="0.01" value="680">
-              </div>
+              <label for="sim-qld-sma60">QQQ 60일 이평선 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-qld-sma60" step="0.01" value="683"></div>
             </div>
             <div class="field">
-              <label for="sim-sma120"><span class="sim-ticker-txt">QQQ</span> 120일 이평선 ($)</label>
-              <div class="input-wrap has-prefix">
-                <span class="input-prefix">$</span>
-                <input type="number" id="sim-sma120" step="0.01" value="695">
-              </div>
+              <label for="sim-qld-sma120">QQQ 120일 이평선 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-qld-sma120" step="0.01" value="699"></div>
             </div>
             <div class="field">
-              <label for="sim-sma200"><span class="sim-ticker-txt">QQQ</span> 200일 이평선 ($)</label>
-              <div class="input-wrap has-prefix">
-                <span class="input-prefix">$</span>
-                <input type="number" id="sim-sma200" step="0.01" value="690">
-              </div>
+              <label for="sim-qld-sma200">QQQ 200일 이평선 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-qld-sma200" step="0.01" value="689"></div>
             </div>
             <div class="field">
-              <label for="sim-vix">VIX 지수 (≥ 20)</label>
-              <div class="input-wrap">
-                <input type="number" id="sim-vix" step="0.1" value="22.5">
-              </div>
+              <label for="sim-qld-vix">VIX 지수 (≥ 20)</label>
+              <div class="input-wrap"><input type="number" id="sim-qld-vix" step="0.1" value="15.6"></div>
             </div>
             <div class="field">
-              <label for="sim-fg">CNN 공포·탐욕 지수 (≤ 45)</label>
-              <div class="input-wrap">
-                <input type="number" id="sim-fg" min="0" max="100" step="0.5" value="38">
-              </div>
+              <label for="sim-qld-fg">CNN 공포·탐욕 지수 (≤ 45)</label>
+              <div class="input-wrap"><input type="number" id="sim-qld-fg" min="0" max="100" step="0.5" value="50"></div>
             </div>
             <div class="field">
-              <label for="sim-rsi"><span class="sim-ticker-txt">QQQ</span> RSI(14) (≤ 40)</label>
-              <div class="input-wrap">
-                <input type="number" id="sim-rsi" min="0" max="100" step="0.1" value="36.5">
-              </div>
+              <label for="sim-qld-rsi">QQQ RSI(14) (≤ 40)</label>
+              <div class="input-wrap"><input type="number" id="sim-qld-rsi" min="0" max="100" step="0.1" value="55"></div>
             </div>
           </div>
 
+          <!-- SCHD 전용 입력 -->
+          <div id="sim-inputs-SCHD" class="form-grid two-col hidden">
+            <div class="field">
+              <label for="sim-schd-price">SCHD 현재가 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-schd-price" step="0.01" value="34.87"></div>
+            </div>
+            <div class="field">
+              <label for="sim-schd-sma200">SCHD 200일 이평선 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-schd-sma200" step="0.01" value="33.21"></div>
+            </div>
+            <div class="field">
+              <label for="sim-schd-yield">TTM 배당수익률 % (≥ 3.7%)</label>
+              <div class="input-wrap has-suffix"><input type="number" id="sim-schd-yield" step="0.05" value="3.03"><span class="input-suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="sim-schd-dd">52주 고점 대비 낙폭 % (≤ -7%)</label>
+              <div class="input-wrap has-suffix"><input type="number" id="sim-schd-dd" max="0" step="0.1" value="-4.16"><span class="input-suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="sim-schd-rsi">SCHD RSI(14) (≤ 40)</label>
+              <div class="input-wrap"><input type="number" id="sim-schd-rsi" min="0" max="100" step="0.1" value="53.4"></div>
+            </div>
+          </div>
+
+          <!-- SCHG 전용 입력 -->
+          <div id="sim-inputs-SCHG" class="form-grid two-col hidden">
+            <div class="field">
+              <label for="sim-schg-price">SCHG 현재가 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-schg-price" step="0.01" value="33.51"></div>
+            </div>
+            <div class="field">
+              <label for="sim-schg-sma60">SCHG 60일 이평선 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-schg-sma60" step="0.01" value="33.88"></div>
+            </div>
+            <div class="field">
+              <label for="sim-schg-sma120">SCHG 120일 이평선 ($)</label>
+              <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="sim-schg-sma120" step="0.01" value="34.52"></div>
+            </div>
+            <div class="field">
+              <label for="sim-schg-dd">52주 고점 대비 낙폭 % (≤ -10%)</label>
+              <div class="input-wrap has-suffix"><input type="number" id="sim-schg-dd" max="0" step="0.1" value="-9.69"><span class="input-suffix">%</span></div>
+            </div>
+            <div class="field">
+              <label for="sim-schg-fg">CNN 공포·탐욕 지수 (≤ 45)</label>
+              <div class="input-wrap"><input type="number" id="sim-schg-fg" min="0" max="100" step="0.5" value="50"></div>
+            </div>
+            <div class="field">
+              <label for="sim-schg-rsi">SCHG RSI(14) (≤ 42)</label>
+              <div class="input-wrap"><input type="number" id="sim-schg-rsi" min="0" max="100" step="0.1" value="54.9"></div>
+            </div>
+          </div>
+
+          <!-- 시뮬레이터 판정 결과 -->
           <div>
             <div class="result-hero" id="sim-result-hero">
               <div class="flex-between">
@@ -233,7 +249,7 @@
                 <span id="sim-badge" class="badge badge-neutral">계산 중</span>
               </div>
               <div class="result-hero-value num" id="sim-met-count">0 / 4 충족</div>
-              <div class="result-hero-sub" id="sim-summary-text">4개 지표 중 2개 이상 충족 시 추가매수 시그널이 표시됩니다.</div>
+              <div class="result-hero-sub" id="sim-summary-text">선택 ETF의 4개 지표 중 2개 이상 충족 시 추가매수 시그널이 표시됩니다.</div>
             </div>
 
             <ul class="result-list" id="sim-cond-list"></ul>
@@ -247,36 +263,52 @@
         <span>AdSense 반응형 광고 슬롯 (qld-signal.html)</span>
       </div>
 
-      <!-- 3대 ETF & 4대 지표 해석 가이드 & FAQ -->
+      <!-- 왜 ETF마다 기준이 다른가? 상세 가이드 & FAQ -->
       <article class="card content-section prose">
-        <h2>QLD · SCHD · SCHG 3대 ETF 특징과 4대 추가매수 지표 해석</h2>
+        <h2>왜 QLD · SCHD · SCHG의 추가매수 기준이 서로 다를까?</h2>
         <p>
-          <strong>QLD(나스닥100 2배 레버리지)</strong>, <strong>SCHD(미국 배당성장 100종목)</strong>,
-          <strong>SCHG(미국 대형 성장주)</strong>는 서로 다른 성격의 자산군으로, 시장 국면에 따라 가격 조정과 과매도 시점이 다르게 나타납니다.
-          예를 들어 기술주 중심 조정장에서는 QQQ(QLD)와 SCHG가 먼저 이동평균선을 하회하고 RSI가 하락하는 반면,
-          가치·배당주 순환매나 경기 침체 우려 국면에서는 SCHD가 더 큰 할인 구간에 진입하기도 합니다.
+          동일한 잣대로 모든 ETF를 평가하면 성격이 다른 자산의 진짜 매수 기회를 놓치기 쉽습니다.
+          예를 들어 방어적 배당주인 SCHD는 VIX가 20 아래인 평온한 장세에서도 금리 상승이나 섹터 순환으로 혼자 저평가될 수 있고,
+          2배 레버리지인 QLD는 단순 60일선 이탈만으로 성급히 매수하면 변동성 끌림에 노출될 위험이 큽니다.
+          따라서 서학툴즈는 3대 ETF 각각의 자산 성격에 최적화된 전용 4대 기준을 적용합니다.
         </p>
 
-        <h3>4가지 공통 추가매수 판정 기준</h3>
-        <ul>
-          <li><strong>1. 60 / 120 / 200일 이동평균선 하회:</strong> 각 ETF의 기준 티커(QLD는 QQQ, SCHD는 SCHD, SCHG는 SCHG) 종가가 60일·120일·200일 단순이동평균선 중 하나 이상을 하회하면 조정 구간 진입으로 판정합니다.</li>
-          <li><strong>2. VIX 공포지수 20 이상:</strong> S&amp;P500 옵션 변동성 지수(VIX)가 20을 넘어서면 시장 전반의 불확실성과 변동성이 확대된 구간으로 판단합니다.</li>
-          <li><strong>3. CNN 공포·탐욕 지수 Fear 구간(45 이하):</strong> 7개 시장 심리 지표를 종합한 점수가 45 이하(공포/극단적 공포)일 때 역발상 분할매수 후보 구간으로 활용합니다.</li>
-          <li><strong>4. Wilder RSI(14) 40 이하:</strong> 최근 14거래일 상대강도지수(RSI)가 40 이하로 내려가면 단기 매도 압력이 과도하게 누적된 과매도 근접 신호로 봅니다.</li>
-        </ul>
+        <h3>1. QLD (나스닥100 2배) — 변동성·공포 역발상 전략</h3>
+        <p>
+          레버리지 ETF는 시장 전반의 공포가 극대화되었을 때 분할 진입하는 역발상 접근이 유리합니다.
+          기초지수인 <strong>QQQ의 60/120/200일선 하회</strong>와 <strong>RSI(14) 40 이하</strong>에 더해
+          시장 패닉 지표인 <strong>VIX 20 이상</strong>과 <strong>CNN 공포·탐욕 지수 45 이하</strong>를 함께 확인해
+          실제 변동성 확대 구간만 선별합니다.
+        </p>
+
+        <h3>2. SCHD (미국 배당성장) — 배당수익률·저평가 가치 전략</h3>
+        <p>
+          우량 가치·배당주 100종목으로 구성된 SCHD는 시장 공포보다 <strong>가격 대비 배당 매력도(밸류에이션)</strong>가 핵심입니다.
+          <strong>최근 1년(TTM) 배당수익률 3.7% 이상</strong>, 장기 평균선인 <strong>200일 이동평균선 하회</strong>,
+          방어주에서 유의미한 할인 구간인 <strong>52주 고점 대비 -7% 이상 조정</strong>, 그리고 <strong>RSI(14) 40 이하</strong>를 점검해
+          배당을 싸게 사 모으는 가치 매수 구간을 포착합니다.
+        </p>
+
+        <h3>3. SCHG (미국 대형성장 1배) — 추세 눌림목 전략</h3>
+        <p>
+          장기 우상향하는 미국 대형 성장주 1배 ETF인 SCHG는 200일선까지 내려오지 않고 중기 추세선에서 반등하는 경우가 많습니다.
+          따라서 <strong>60일 또는 120일 이동평균선 하회</strong>, 성장주 공식 조정장 기준인 <strong>52주 고점 대비 -10% 이상 조정</strong>,
+          <strong>CNN 공포·탐욕 지수 45 이하</strong>, 그리고 1배 성장주 특성을 반영한 <strong>RSI(14) 42 이하</strong>를 조합해
+          건강한 눌림목 분할매수 타이밍을 포착합니다.
+        </p>
 
         <h3>자주 묻는 질문 (FAQ)</h3>
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>왜 QLD만 실제 주가가 아닌 QQQ 지표로 계산하나요?</summary>
+            <summary>SCHD의 TTM 배당수익률이 3.7%보다 낮을 때는 매수하면 안 되나요?</summary>
             <div class="faq-answer">
-              QLD는 나스닥100(QQQ) 일간 수익률의 2배를 추종하는 레버리지 ETF이므로 횡보·급락장에서 일일 복리(변동성 끌림)로 인해 장기 이동평균선과 RSI가 왜곡될 수 있습니다. 따라서 원지수 ETF인 QQQ의 기술적 지표로 과매도 여부를 판별하는 것이 보다 객관적입니다.
+              아닙니다. 3.7% 기준은 주가 조정으로 배당 매력이 역사적 상단에 도달한 '추가매수(비중 확대)' 구간을 판단하는 지표입니다. 월 적립식 정기 매수는 시그널과 무관하게 유지하되, 2개 이상 조건이 충족될 때 예비 현금을 추가로 투입하는 방식으로 활용하는 투자자가 많습니다.
             </div>
           </details>
           <details class="faq-item">
-            <summary>2개 이상 시그널이 뜨면 보유 현금을 한 번에 매수해야 하나요?</summary>
+            <summary>52주 고점 대비 낙폭은 종가 기준인가요, 장중 고가 기준인가요?</summary>
             <div class="faq-answer">
-              아니요. 시그널 충족은 '과매도·공포 구간 진입'을 알려주는 참고 지표일 뿐 저점을 보장하지 않습니다. 특히 QLD 같은 레버리지 ETF는 2개 충족 시 소액 1차 매수, 3~4개 충족 시 추가 분할매수 등 자금 관리 규칙과 <a href="average.html">물타기·평단가 계산기</a>를 함께 활용하시는 것이 안전합니다.
+              Yahoo Finance 공식 52주 최고가와 동일하게 최근 252거래일 장중 최고가(Intraday High) 대비 최신 종가의 낙폭(%)으로 계산합니다.
             </div>
           </details>
           <details class="faq-item">
@@ -310,16 +342,17 @@
       var liveData = null;
       var selectedEtfId = 'QLD';
 
-      var CHIP_LABELS = { ma: '이평선', vix: 'VIX', fear_greed: '공탐', rsi14: 'RSI' };
-      var FALLBACK_BASIS = { QLD: 'QQQ', SCHD: 'SCHD', SCHG: 'SCHG' };
+      var STRATEGY_PILL_CLASS = {
+        QLD: 'strategy-pill',
+        SCHD: 'strategy-pill value',
+        SCHG: 'strategy-pill growth'
+      };
 
-      var simPrice = document.getElementById('sim-price');
-      var simSma60 = document.getElementById('sim-sma60');
-      var simSma120 = document.getElementById('sim-sma120');
-      var simSma200 = document.getElementById('sim-sma200');
-      var simVix = document.getElementById('sim-vix');
-      var simFg = document.getElementById('sim-fg');
-      var simRsi = document.getElementById('sim-rsi');
+      var SIM_TITLES = {
+        QLD: { name: 'QLD · 변동성 역발상', sub: 'QQQ 이평선(60/120/200일) · VIX(≥20) · 공포탐욕(≤45) · RSI(≤40) 기준 테스트' },
+        SCHD: { name: 'SCHD · 배당·가치 저평가', sub: 'TTM 배당수익률(≥3.7%) · 200일선 하회 · 52주 고점 낙폭(≤-7%) · RSI(≤40) 기준 테스트' },
+        SCHG: { name: 'SCHG · 성장주 눌림목', sub: '60/120일선 하회 · 52주 고점 낙폭(≤-10%) · 공포탐욕(≤45) · RSI(≤42) 기준 테스트' }
+      };
 
       function getInitialEtfFromUrl() {
         try {
@@ -337,9 +370,19 @@
         return null;
       }
 
-      function getCurrentBasisTicker() {
-        var item = getSelectedItem();
-        return item ? item.basis_ticker : (FALLBACK_BASIS[selectedEtfId] || 'QQQ');
+      function getCardMetricSummary(item) {
+        if (item.id === 'SCHD') {
+          var yld = item.ttm_yield_pct != null ? Number(item.ttm_yield_pct).toFixed(2) + '%' : '-';
+          var dd = item.drawdown_52w_pct != null ? Number(item.drawdown_52w_pct).toFixed(1) + '%' : '-';
+          return 'TTM 배당 ' + yld + ' · 고점대비 ' + dd;
+        }
+        if (item.id === 'SCHG') {
+          var ddG = item.drawdown_52w_pct != null ? Number(item.drawdown_52w_pct).toFixed(1) + '%' : '-';
+          var rsiG = item.rsi14 != null ? Number(item.rsi14).toFixed(1) : '-';
+          return '고점대비 ' + ddG + ' · RSI ' + rsiG;
+        }
+        var rsiQ = item.rsi14 != null ? Number(item.rsi14).toFixed(1) : '-';
+        return 'RSI(14) ' + rsiQ + ' · 이평 하회 ' + item.below_ma_count + '/3';
       }
 
       function renderMaPill(label, price, sma) {
@@ -379,8 +422,9 @@
           var basisNote = item.basis_ticker !== item.id
             ? '기준: ' + item.basis_ticker + ' · ' + item.role_ko
             : item.role_ko;
+          var pillCls = STRATEGY_PILL_CLASS[id] || 'strategy-pill';
           var chips = (item.conditions || []).map(function (c) {
-            return '<span class="etf-chip ' + (c.met ? 'met' : '') + '">' + (CHIP_LABELS[c.id] || c.id) + (c.met ? ' ✓' : '') + '</span>';
+            return '<span class="etf-chip ' + (c.met ? 'met' : '') + '">' + UI.escapeHtml(c.chip_label || c.id) + (c.met ? ' ✓' : '') + '</span>';
           }).join('');
 
           return (
@@ -389,6 +433,7 @@
                 '<div>' +
                   '<div class="etf-ticker-title">' + UI.escapeHtml(item.short_name || id) + '</div>' +
                   '<div class="etf-ticker-sub">' + UI.escapeHtml(basisNote) + '</div>' +
+                  (item.strategy_tag ? '<span class="' + pillCls + '">' + UI.escapeHtml(item.strategy_tag) + '</span>' : '') +
                 '</div>' +
                 '<span class="' + UI.getSignalBadgeClass(item.signal_level) + '">' + UI.escapeHtml(item.signal_label_ko) + '</span>' +
               '</div>' +
@@ -401,7 +446,7 @@
               '</div>' +
               '<div class="etf-mini-chips">' + chips + '</div>' +
               '<div class="etf-card-footer">' +
-                '<span>RSI(14) ' + (item.rsi14 != null ? Number(item.rsi14).toFixed(1) : '-') + ' · 이평 하회 ' + item.below_ma_count + '/3</span>' +
+                '<span>' + UI.escapeHtml(getCardMetricSummary(item)) + '</span>' +
                 '<strong style="color:var(--primary)">' + (active ? '현재 선택됨' : '선택하여 분석 →') + '</strong>' +
               '</div>' +
             '</button>'
@@ -415,9 +460,84 @@
         });
       }
 
+      function renderKpiCards(item, vix, fg) {
+        var chgStr = item.change_pct != null ? '전일 대비 ' + UI.formatPercent(item.change_pct, 2, true) : '-';
+        var chgCls = item.change_pct != null ? (item.change_pct >= 0 ? 'text-up' : 'text-down') : '';
+        var cards = [];
+
+        cards.push({
+          label: item.basis_ticker + ' 종가 (' + (item.date || '-') + ')',
+          value: UI.formatUSD(item.price, 2),
+          sub: chgStr,
+          subClass: chgCls
+        });
+
+        if (item.id === 'QLD') {
+          cards.push({
+            label: 'VIX 공포지수',
+            value: vix.value != null ? Number(vix.value).toFixed(2) : '-',
+            sub: '기준: 20 이상'
+          });
+          cards.push({
+            label: 'CNN 공포·탐욕 지수',
+            value: fg.score != null ? Number(fg.score).toFixed(1) : 'N/A',
+            sub: (fg.rating_ko || fg.rating || '조회 불가') + ' (기준: 45 이하)'
+          });
+          cards.push({
+            label: 'QQQ Wilder RSI(14)',
+            value: item.rsi14 != null ? Number(item.rsi14).toFixed(2) : '-',
+            sub: '기준: 40 이하'
+          });
+        } else if (item.id === 'SCHD') {
+          var divSub = item.ttm_dividend != null
+            ? '최근 1년 배당 ' + UI.formatUSD(item.ttm_dividend, 3) + ' (' + (item.ttm_dividend_count || 4) + '회)'
+            : '기준: 3.7% 이상';
+          cards.push({
+            label: 'TTM 배당수익률 (기준 ≥ 3.7%)',
+            value: item.ttm_yield_pct != null ? Number(item.ttm_yield_pct).toFixed(2) + '%' : 'N/A',
+            sub: divSub
+          });
+          cards.push({
+            label: '52주 고점 대비 낙폭 (≤ -7%)',
+            value: item.drawdown_52w_pct != null ? Number(item.drawdown_52w_pct).toFixed(2) + '%' : 'N/A',
+            sub: item.high_52w != null ? '52주 최고가 ' + UI.formatUSD(item.high_52w, 2) : '-'
+          });
+          cards.push({
+            label: 'SCHD Wilder RSI(14)',
+            value: item.rsi14 != null ? Number(item.rsi14).toFixed(2) : '-',
+            sub: '기준: 40 이하'
+          });
+        } else {
+          cards.push({
+            label: '52주 고점 대비 낙폭 (≤ -10%)',
+            value: item.drawdown_52w_pct != null ? Number(item.drawdown_52w_pct).toFixed(2) + '%' : 'N/A',
+            sub: item.high_52w != null ? '52주 최고가 ' + UI.formatUSD(item.high_52w, 2) : '-'
+          });
+          cards.push({
+            label: 'CNN 공포·탐욕 지수',
+            value: fg.score != null ? Number(fg.score).toFixed(1) : 'N/A',
+            sub: (fg.rating_ko || fg.rating || '조회 불가') + ' (기준: 45 이하)'
+          });
+          cards.push({
+            label: 'SCHG Wilder RSI(14)',
+            value: item.rsi14 != null ? Number(item.rsi14).toFixed(2) : '-',
+            sub: '기준: 42 이하'
+          });
+        }
+
+        document.getElementById('live-kpi-grid').innerHTML = cards.map(function (c) {
+          return (
+            '<div class="kpi-card">' +
+              '<div class="kpi-label">' + UI.escapeHtml(c.label) + '</div>' +
+              '<div class="kpi-value num">' + UI.escapeHtml(c.value) + '</div>' +
+              '<div class="kpi-sub ' + (c.subClass || '') + '">' + UI.escapeHtml(c.sub) + '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
       function renderSelectedDetail() {
         var item = getSelectedItem();
-        var basis = getCurrentBasisTicker();
 
         document.querySelectorAll('[data-etf-tab]').forEach(function (btn) {
           var active = btn.getAttribute('data-etf-tab') === selectedEtfId;
@@ -425,11 +545,14 @@
           btn.setAttribute('aria-selected', active ? 'true' : 'false');
         });
 
-        document.querySelectorAll('.sim-ticker-txt').forEach(function (el) {
-          el.textContent = basis;
+        // Swap simulator input panels
+        ['QLD', 'SCHD', 'SCHG'].forEach(function (id) {
+          var panel = document.getElementById('sim-inputs-' + id);
+          if (panel) panel.classList.toggle('hidden', id !== selectedEtfId);
         });
-        document.getElementById('sim-etf-name').textContent =
-          selectedEtfId === basis ? selectedEtfId : (selectedEtfId + ' · ' + basis + ' 기준');
+        var simMeta = SIM_TITLES[selectedEtfId] || SIM_TITLES.QLD;
+        document.getElementById('sim-etf-name').textContent = simMeta.name;
+        document.getElementById('sim-etf-subtitle').textContent = simMeta.sub;
 
         if (!item || !liveData) {
           updateSimulator();
@@ -440,35 +563,18 @@
         var fg = liveData.fear_and_greed || {};
 
         document.getElementById('live-signal-heading').textContent = item.name + ' 상세 시그널';
+        var pill = document.getElementById('live-strategy-pill');
+        pill.className = STRATEGY_PILL_CLASS[item.id] || 'strategy-pill';
+        pill.textContent = item.strategy_title || item.strategy_tag || '';
         document.getElementById('live-etf-desc').textContent = item.description_ko || '';
-        document.getElementById('live-ticker-label').textContent = basis;
-        document.getElementById('live-rsi-ticker-label').textContent = basis;
-        document.getElementById('live-ma-title').textContent = basis + ' 이동평균선 괴리율 상세';
 
         var badge = document.getElementById('live-signal-badge');
         badge.className = UI.getSignalBadgeClass(item.signal_level);
         badge.textContent = (item.signal_label_ko || '관망') + ' (' + item.met_count + '/4 충족)';
 
-        document.getElementById('live-price-date').textContent = item.date || '-';
-        document.getElementById('live-etf-price').textContent = item.price != null ? UI.formatUSD(item.price, 2) : '-';
-        var chgEl = document.getElementById('live-etf-chg');
-        if (item.change_pct != null) {
-          chgEl.textContent = '전일 대비 ' + UI.formatPercent(item.change_pct, 2, true);
-          chgEl.className = 'kpi-sub ' + (item.change_pct >= 0 ? 'text-up' : 'text-down');
-        }
+        renderKpiCards(item, vix, fg);
 
-        document.getElementById('live-vix-val').textContent = vix.value != null ? Number(vix.value).toFixed(2) : '-';
-        document.getElementById('live-vix-chg').textContent =
-          vix.change_pct != null ? '전일 대비 ' + UI.formatPercent(vix.change_pct, 2, true) : '기준: 20 이상';
-
-        document.getElementById('live-fg-val').textContent = fg.score != null ? Number(fg.score).toFixed(1) : 'N/A';
-        document.getElementById('live-fg-rating').textContent =
-          (fg.rating_ko || fg.rating || '조회 불가') + (fg.source_status === 'cached' ? ' (캐시)' : '');
-
-        document.getElementById('live-rsi-val').textContent = item.rsi14 != null ? Number(item.rsi14).toFixed(2) : '-';
-
-        var grid = document.getElementById('live-conditions-grid');
-        grid.innerHTML = (item.conditions || []).map(function (c, idx) {
+        document.getElementById('live-conditions-grid').innerHTML = (item.conditions || []).map(function (c, idx) {
           return (
             '<div class="condition-card ' + (c.met ? 'met' : '') + '">' +
               '<div class="condition-head">' +
@@ -481,12 +587,32 @@
           );
         }).join('');
 
+        document.getElementById('live-ma-title').textContent = item.basis_ticker + ' 이동평균선 · 52주 고점 상세';
+        var highPill = item.high_52w != null
+          ? '<span class="ma-pill">52주 고점 ' + UI.formatUSD(item.high_52w, 2) + ' (' + UI.formatPercent(item.drawdown_52w_pct, 2) + ')</span>'
+          : '';
         document.getElementById('live-ma-pills').innerHTML =
           renderMaPill('60일선', item.price, item.sma60) +
           renderMaPill('120일선', item.price, item.sma120) +
-          renderMaPill('200일선', item.price, item.sma200);
+          renderMaPill('200일선', item.price, item.sma200) +
+          highPill;
 
-        Charts.renderFearGreedGauge(document.getElementById('live-fg-gauge'), fg.score);
+        var visualSide = document.getElementById('live-visual-side');
+        if (item.id === 'SCHD') {
+          var yVal = item.ttm_yield_pct != null ? Number(item.ttm_yield_pct) : 0;
+          var pctWidth = Math.min(100, Math.max(8, (yVal / 5.0) * 100));
+          visualSide.innerHTML =
+            '<div style="font-size:0.8rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px">SCHD TTM 배당수익률 위치 (매수 기준 3.7%)</div>' +
+            '<div style="position:relative;height:14px;border-radius:999px;background:#e2e8f0;overflow:hidden">' +
+              '<div style="height:100%;width:' + pctWidth.toFixed(1) + '%;background:' + (yVal >= 3.7 ? '#059669' : '#1d4ed8') + ';border-radius:999px"></div>' +
+              '<div style="position:absolute;top:0;bottom:0;left:74%;width:2px;background:#b91c1c" title="3.7% 기준선"></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:0.75rem;color:var(--text-muted);margin-top:4px">' +
+              '<span>현재 ' + yVal.toFixed(2) + '%</span><span style="color:#b91c1c;font-weight:700">기준 3.70%</span><span>5.0%</span>' +
+            '</div>';
+        } else {
+          Charts.renderFearGreedGauge(visualSide, fg.score);
+        }
 
         applyLiveToSimulator();
       }
@@ -500,31 +626,77 @@
 
       function applyLiveToSimulator() {
         var item = getSelectedItem();
-        if (!item || !liveData) return;
+        if (!item || !liveData) {
+          updateSimulator();
+          return;
+        }
         var vix = liveData.vix || {};
         var fg = liveData.fear_and_greed || {};
-        if (item.price != null) simPrice.value = item.price;
-        if (item.sma60 != null) simSma60.value = item.sma60;
-        if (item.sma120 != null) simSma120.value = item.sma120;
-        if (item.sma200 != null) simSma200.value = item.sma200;
-        if (vix.value != null) simVix.value = vix.value;
-        if (fg.score != null) simFg.value = fg.score;
-        if (item.rsi14 != null) simRsi.value = item.rsi14;
+
+        if (selectedEtfId === 'QLD') {
+          if (item.price != null) document.getElementById('sim-qld-price').value = item.price;
+          if (item.sma60 != null) document.getElementById('sim-qld-sma60').value = item.sma60;
+          if (item.sma120 != null) document.getElementById('sim-qld-sma120').value = item.sma120;
+          if (item.sma200 != null) document.getElementById('sim-qld-sma200').value = item.sma200;
+          if (vix.value != null) document.getElementById('sim-qld-vix').value = vix.value;
+          if (fg.score != null) document.getElementById('sim-qld-fg').value = fg.score;
+          if (item.rsi14 != null) document.getElementById('sim-qld-rsi').value = item.rsi14;
+        } else if (selectedEtfId === 'SCHD') {
+          if (item.price != null) document.getElementById('sim-schd-price').value = item.price;
+          if (item.sma200 != null) document.getElementById('sim-schd-sma200').value = item.sma200;
+          if (item.ttm_yield_pct != null) document.getElementById('sim-schd-yield').value = item.ttm_yield_pct;
+          if (item.drawdown_52w_pct != null) document.getElementById('sim-schd-dd').value = item.drawdown_52w_pct;
+          if (item.rsi14 != null) document.getElementById('sim-schd-rsi').value = item.rsi14;
+        } else if (selectedEtfId === 'SCHG') {
+          if (item.price != null) document.getElementById('sim-schg-price').value = item.price;
+          if (item.sma60 != null) document.getElementById('sim-schg-sma60').value = item.sma60;
+          if (item.sma120 != null) document.getElementById('sim-schg-sma120').value = item.sma120;
+          if (item.drawdown_52w_pct != null) document.getElementById('sim-schg-dd').value = item.drawdown_52w_pct;
+          if (fg.score != null) document.getElementById('sim-schg-fg').value = fg.score;
+          if (item.rsi14 != null) document.getElementById('sim-schg-rsi').value = item.rsi14;
+        }
         updateSimulator();
       }
 
+      function numOrNull(id) {
+        var el = document.getElementById(id);
+        if (!el || el.value === '') return null;
+        return Number(el.value);
+      }
+
       function updateSimulator() {
-        var basis = getCurrentBasisTicker();
-        var res = Calc.evaluateEtfSignal({
-          basisTicker: basis,
-          price: Number(simPrice.value) || 0,
-          sma60: simSma60.value === '' ? null : Number(simSma60.value),
-          sma120: simSma120.value === '' ? null : Number(simSma120.value),
-          sma200: simSma200.value === '' ? null : Number(simSma200.value),
-          vix: Number(simVix.value) || 0,
-          fearGreed: simFg.value === '' ? null : Number(simFg.value),
-          rsi14: simRsi.value === '' ? null : Number(simRsi.value)
-        });
+        var res;
+        if (selectedEtfId === 'SCHD') {
+          res = Calc.evaluateEtfSignal({
+            etfId: 'SCHD',
+            price: Number(document.getElementById('sim-schd-price').value) || 0,
+            sma200: numOrNull('sim-schd-sma200'),
+            ttmYieldPct: numOrNull('sim-schd-yield'),
+            drawdown52wPct: numOrNull('sim-schd-dd'),
+            rsi14: numOrNull('sim-schd-rsi')
+          });
+        } else if (selectedEtfId === 'SCHG') {
+          res = Calc.evaluateEtfSignal({
+            etfId: 'SCHG',
+            price: Number(document.getElementById('sim-schg-price').value) || 0,
+            sma60: numOrNull('sim-schg-sma60'),
+            sma120: numOrNull('sim-schg-sma120'),
+            drawdown52wPct: numOrNull('sim-schg-dd'),
+            fearGreed: numOrNull('sim-schg-fg'),
+            rsi14: numOrNull('sim-schg-rsi')
+          });
+        } else {
+          res = Calc.evaluateEtfSignal({
+            etfId: 'QLD',
+            price: Number(document.getElementById('sim-qld-price').value) || 0,
+            sma60: numOrNull('sim-qld-sma60'),
+            sma120: numOrNull('sim-qld-sma120'),
+            sma200: numOrNull('sim-qld-sma200'),
+            vix: Number(document.getElementById('sim-qld-vix').value) || 0,
+            fearGreed: numOrNull('sim-qld-fg'),
+            rsi14: numOrNull('sim-qld-rsi')
+          });
+        }
 
         var hero = document.getElementById('sim-result-hero');
         hero.className = 'result-hero ' + (res.signal ? 'success' : res.met_count === 1 ? 'warning' : '');
@@ -536,8 +708,8 @@
         document.getElementById('sim-met-count').textContent = res.met_count + ' / 4 충족';
         document.getElementById('sim-summary-text').textContent =
           res.signal
-            ? selectedEtfId + ' 기준 2개 이상의 과매도·공포 조건이 충족되어 분할 추가매수 시그널 구간입니다.'
-            : selectedEtfId + ' 충족 조건이 2개 미만이므로 무리한 추격 매수보다 관망 또는 정기 적립 유지 구간입니다.';
+            ? selectedEtfId + ' 전용 4대 지표 중 ' + res.met_count + '개가 충족되어 분할 추가매수 시그널 구간입니다.'
+            : selectedEtfId + ' 충족 조건이 2개 미만이므로 관망 또는 정기 적립 유지 구간입니다.';
 
         document.getElementById('sim-cond-list').innerHTML = res.conditions.map(function (c) {
           return (
@@ -560,32 +732,81 @@
       document.querySelectorAll('[data-sim-preset]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var p = btn.getAttribute('data-sim-preset');
-          var item = getSelectedItem();
-          var refPrice = item && item.price ? item.price : (selectedEtfId === 'QLD' ? 670 : 34);
-          if (p === 'crash') {
-            simPrice.value = (refPrice * 0.88).toFixed(2);
-            simSma60.value = (refPrice * 0.98).toFixed(2);
-            simSma120.value = (refPrice * 1.00).toFixed(2);
-            simSma200.value = (refPrice * 0.96).toFixed(2);
-            simVix.value = 28.4; simFg.value = 22; simRsi.value = 31.5;
-          } else if (p === 'pullback') {
-            simPrice.value = (refPrice * 0.97).toFixed(2);
-            simSma60.value = (refPrice * 1.01).toFixed(2);
-            simSma120.value = (refPrice * 0.99).toFixed(2);
-            simSma200.value = (refPrice * 0.94).toFixed(2);
-            simVix.value = 21.2; simFg.value = 48; simRsi.value = 43.0;
-          } else {
-            simPrice.value = (refPrice * 1.05).toFixed(2);
-            simSma60.value = (refPrice * 1.00).toFixed(2);
-            simSma120.value = (refPrice * 0.97).toFixed(2);
-            simSma200.value = (refPrice * 0.93).toFixed(2);
-            simVix.value = 13.5; simFg.value = 68; simRsi.value = 62.0;
+          if (selectedEtfId === 'QLD') {
+            if (p === 'strong') {
+              document.getElementById('sim-qld-price').value = 590;
+              document.getElementById('sim-qld-sma60').value = 670;
+              document.getElementById('sim-qld-sma120').value = 685;
+              document.getElementById('sim-qld-sma200').value = 660;
+              document.getElementById('sim-qld-vix').value = 28.5;
+              document.getElementById('sim-qld-fg').value = 24;
+              document.getElementById('sim-qld-rsi').value = 32;
+            } else if (p === 'buy2') {
+              document.getElementById('sim-qld-price').value = 665;
+              document.getElementById('sim-qld-sma60').value = 680;
+              document.getElementById('sim-qld-sma120').value = 670;
+              document.getElementById('sim-qld-sma200').value = 650;
+              document.getElementById('sim-qld-vix').value = 21.5;
+              document.getElementById('sim-qld-fg').value = 48;
+              document.getElementById('sim-qld-rsi').value = 44;
+            } else {
+              document.getElementById('sim-qld-price').value = 720;
+              document.getElementById('sim-qld-sma60').value = 685;
+              document.getElementById('sim-qld-sma120').value = 670;
+              document.getElementById('sim-qld-sma200').value = 650;
+              document.getElementById('sim-qld-vix').value = 13.5;
+              document.getElementById('sim-qld-fg').value = 68;
+              document.getElementById('sim-qld-rsi').value = 62;
+            }
+          } else if (selectedEtfId === 'SCHD') {
+            if (p === 'strong') {
+              document.getElementById('sim-schd-price').value = 27.5;
+              document.getElementById('sim-schd-sma200').value = 31.2;
+              document.getElementById('sim-schd-yield').value = 3.95;
+              document.getElementById('sim-schd-dd').value = -11.5;
+              document.getElementById('sim-schd-rsi').value = 34.0;
+            } else if (p === 'buy2') {
+              document.getElementById('sim-schd-price').value = 32.5;
+              document.getElementById('sim-schd-sma200').value = 33.2;
+              document.getElementById('sim-schd-yield').value = 3.50;
+              document.getElementById('sim-schd-dd').value = -8.2;
+              document.getElementById('sim-schd-rsi').value = 43.0;
+            } else {
+              document.getElementById('sim-schd-price').value = 35.8;
+              document.getElementById('sim-schd-sma200').value = 33.2;
+              document.getElementById('sim-schd-yield').value = 2.95;
+              document.getElementById('sim-schd-dd').value = -1.6;
+              document.getElementById('sim-schd-rsi').value = 59.0;
+            }
+          } else if (selectedEtfId === 'SCHG') {
+            if (p === 'strong') {
+              document.getElementById('sim-schg-price').value = 30.2;
+              document.getElementById('sim-schg-sma60').value = 33.8;
+              document.getElementById('sim-schg-sma120').value = 34.5;
+              document.getElementById('sim-schg-dd').value = -15.2;
+              document.getElementById('sim-schg-fg').value = 28;
+              document.getElementById('sim-schg-rsi').value = 35.0;
+            } else if (p === 'buy2') {
+              document.getElementById('sim-schg-price').value = 33.0;
+              document.getElementById('sim-schg-sma60').value = 33.9;
+              document.getElementById('sim-schg-sma120').value = 34.5;
+              document.getElementById('sim-schg-dd').value = -11.0;
+              document.getElementById('sim-schg-fg').value = 49;
+              document.getElementById('sim-schg-rsi').value = 46.0;
+            } else {
+              document.getElementById('sim-schg-price').value = 36.8;
+              document.getElementById('sim-schg-sma60').value = 34.0;
+              document.getElementById('sim-schg-sma120').value = 33.2;
+              document.getElementById('sim-schg-dd').value = -0.8;
+              document.getElementById('sim-schg-fg').value = 66;
+              document.getElementById('sim-schg-rsi').value = 61.0;
+            }
           }
           updateSimulator();
         });
       });
 
-      [simPrice, simSma60, simSma120, simSma200, simVix, simFg, simRsi].forEach(function (el) {
+      document.querySelectorAll('#sim-inputs-QLD input, #sim-inputs-SCHD input, #sim-inputs-SCHG input').forEach(function (el) {
         el.addEventListener('input', updateSimulator);
       });
 
@@ -605,10 +826,10 @@
           sumBadge.textContent = '시그널 파일 로드 실패';
           document.getElementById('live-signal-updated').textContent =
             'HTTP 서버 환경에서 data/signal.json을 자동으로 불러옵니다. 아래 수동 시뮬레이터는 바로 사용 가능합니다.';
-          updateSimulator();
+          renderSelectedDetail();
         });
 
-      updateSimulator();
+      renderSelectedDetail();
     })();
   </script>
 </body>

@@ -819,6 +819,30 @@ main {
   margin-top: 2px;
 }
 
+.strategy-pill {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+  margin-top: 5px;
+}
+
+.strategy-pill.value {
+  background: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.strategy-pill.growth {
+  background: #eef2ff;
+  color: #4338ca;
+  border-color: #c7d2fe;
+}
+
 .etf-price-row {
   display: flex;
   align-items: baseline;

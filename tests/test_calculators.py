@@ -196,51 +196,69 @@ class TestSignalPipeline(unittest.TestCase):
         self.assertTrue(45.0 <= rsi_osc <= 55.0)
 
     def test_evaluate_signal_thresholds(self) -> None:
-        # 0/4 met -> HOLD
-        r0 = update_signal.evaluate_signal(700, 680, 670, 650, 14.0, 65.0, 58.0)
+        # 0/4 met -> False (HOLD)
+        r0 = update_signal.evaluate_signal(700, 680, 670, 650, 14.0, 65.0, 58.0, basis_ticker="QQQ")
         self.assertEqual(r0["met_count"], 0)
-        self.assertEqual(r0["signal"], "HOLD")
+        self.assertIs(r0["signal"], False)
+        self.assertEqual(r0["signal_code"], "HOLD")
 
-        # 1/4 met -> HOLD
-        r1 = update_signal.evaluate_signal(675, 680, 670, 650, 18.5, 50.0, 45.0)
+        # 1/4 met -> False (HOLD)
+        r1 = update_signal.evaluate_signal(675, 680, 670, 650, 18.5, 50.0, 45.0, basis_ticker="SCHD")
         self.assertEqual(r1["met_count"], 1)
-        self.assertEqual(r1["signal"], "HOLD")
+        self.assertIs(r1["signal"], False)
+        self.assertIn("SCHD", r1["conditions"][0]["title"])
 
-        # 2/4 met -> BUY
-        r2 = update_signal.evaluate_signal(675, 680, 670, 650, 20.0, 50.0, 45.0)
+        # 2/4 met -> True (BUY)
+        r2 = update_signal.evaluate_signal(675, 680, 670, 650, 20.0, 50.0, 45.0, basis_ticker="SCHG")
         self.assertEqual(r2["met_count"], 2)
-        self.assertEqual(r2["signal"], "BUY")
+        self.assertIs(r2["signal"], True)
+        self.assertEqual(r2["signal_code"], "BUY")
+        self.assertIn("SCHG", r2["conditions"][3]["title"])
 
-        # 4/4 met -> BUY (strong_buy)
-        r4 = update_signal.evaluate_signal(600, 680, 670, 650, 28.0, 30.0, 32.0)
+        # 4/4 met -> True (strong_buy)
+        r4 = update_signal.evaluate_signal(600, 680, 670, 650, 28.0, 30.0, 32.0, basis_ticker="QQQ")
         self.assertEqual(r4["met_count"], 4)
-        self.assertEqual(r4["signal"], "BUY")
+        self.assertIs(r4["signal"], True)
         self.assertEqual(r4["signal_level"], "strong_buy")
 
         # Fear & Greed unavailable (None) -> handled gracefully without crash
-        r_none = update_signal.evaluate_signal(600, 680, 670, 650, 22.0, None, 38.0)
+        r_none = update_signal.evaluate_signal(600, 680, 670, 650, 22.0, None, 38.0, basis_ticker="SCHD")
         self.assertEqual(r_none["met_count"], 3)
-        self.assertEqual(r_none["signal"], "BUY")
+        self.assertIs(r_none["signal"], True)
 
     def test_generated_signal_json(self) -> None:
         data_path = ROOT_DIR / "data" / "signal.json"
         self.assertTrue(data_path.exists(), "data/signal.json must exist")
         data = json.loads(data_path.read_text(encoding="utf-8"))
 
-        for key in ("updated_at", "qqq", "vix", "fear_and_greed", "conditions", "met_count", "signal"):
+        for key in ("updated_at", "etf_order", "summary", "vix", "fear_and_greed", "etfs"):
             self.assertIn(key, data)
 
-        self.assertGreater(data["qqq"]["price"], 0)
-        self.assertGreater(data["qqq"]["sma60"], 0)
-        self.assertGreater(data["qqq"]["sma120"], 0)
-        self.assertGreater(data["qqq"]["sma200"], 0)
-        self.assertTrue(0 <= data["qqq"]["rsi14"] <= 100)
+        self.assertEqual(data["etf_order"], ["QLD", "SCHD", "SCHG"])
         self.assertGreater(data["vix"]["value"], 0)
-        self.assertEqual(len(data["conditions"]), 4)
 
-        recomputed_met = sum(1 for c in data["conditions"] if c["met"])
-        self.assertEqual(data["met_count"], recomputed_met)
-        self.assertEqual(data["signal"], "BUY" if recomputed_met >= 2 else "HOLD")
+        expected_basis = {"QLD": "QQQ", "SCHD": "SCHD", "SCHG": "SCHG"}
+        actual_buy_etfs = []
+        for etf_id, basis in expected_basis.items():
+            self.assertIn(etf_id, data["etfs"])
+            item = data["etfs"][etf_id]
+            self.assertEqual(item["basis_ticker"], basis)
+            self.assertGreater(item["price"], 0)
+            self.assertGreater(item["sma60"], 0)
+            self.assertGreater(item["sma120"], 0)
+            self.assertGreater(item["sma200"], 0)
+            self.assertTrue(0 <= item["rsi14"] <= 100)
+            self.assertEqual(len(item["conditions"]), 4)
+            recomputed_met = sum(1 for c in item["conditions"] if c["met"])
+            self.assertEqual(item["met_count"], recomputed_met)
+            self.assertIs(item["signal"], recomputed_met >= 2)
+            self.assertEqual(item["signal_code"], "BUY" if recomputed_met >= 2 else "HOLD")
+            if item["signal"]:
+                actual_buy_etfs.append(etf_id)
+
+        self.assertEqual(data["summary"]["total_etfs"], 3)
+        self.assertEqual(data["summary"]["buy_count"], len(actual_buy_etfs))
+        self.assertEqual(data["summary"]["buy_etfs"], actual_buy_etfs)
 
 
 class TestJavaScriptCalculators(unittest.TestCase):
@@ -363,35 +381,45 @@ class TestJavaScriptCalculators(unittest.TestCase):
             r_tax15["dripOn"]["finalRow"]["totalAsset"],
         )
 
-    def test_qld_signal_js_python_parity(self) -> None:
+    def test_etf_signal_js_python_parity(self) -> None:
         live = json.loads((ROOT_DIR / "data" / "signal.json").read_text(encoding="utf-8"))
-        cases = [
-            {
-                "qqqPrice": live["qqq"]["price"],
-                "sma60": live["qqq"]["sma60"],
-                "sma120": live["qqq"]["sma120"],
-                "sma200": live["qqq"]["sma200"],
-                "vix": live["vix"]["value"],
-                "fearGreed": live["fear_and_greed"]["score"],
-                "rsi14": live["qqq"]["rsi14"],
-            },
-            {"qqqPrice": 580, "sma60": 650, "sma120": 670, "sma200": 640, "vix": 29, "fearGreed": 20, "rsi14": 31},
-            {"qqqPrice": 720, "sma60": 680, "sma120": 660, "sma200": 640, "vix": 13, "fearGreed": 72, "rsi14": 64},
-            {"qqqPrice": 660, "sma60": 680, "sma120": 650, "sma200": 640, "vix": 21, "fearGreed": None, "rsi14": 44},
-        ]
+        cases = []
+        for etf_id in ("QLD", "SCHD", "SCHG"):
+            item = live["etfs"][etf_id]
+            cases.append(
+                {
+                    "basisTicker": item["basis_ticker"],
+                    "price": item["price"],
+                    "sma60": item["sma60"],
+                    "sma120": item["sma120"],
+                    "sma200": item["sma200"],
+                    "vix": live["vix"]["value"],
+                    "fearGreed": live["fear_and_greed"]["score"],
+                    "rsi14": item["rsi14"],
+                }
+            )
+        cases.extend(
+            [
+                {"basisTicker": "QQQ", "price": 580, "sma60": 650, "sma120": 670, "sma200": 640, "vix": 29, "fearGreed": 20, "rsi14": 31},
+                {"basisTicker": "SCHD", "price": 36, "sma60": 34, "sma120": 33, "sma200": 32, "vix": 13, "fearGreed": 72, "rsi14": 64},
+                {"basisTicker": "SCHG", "price": 31, "sma60": 33, "sma120": 32, "sma200": 30, "vix": 21, "fearGreed": None, "rsi14": 44},
+            ]
+        )
         for case in cases:
-            js_res = self.run_calc(f"USStockCalc.evaluateQldSignal({json.dumps(case)})")
+            js_res = self.run_calc(f"USStockCalc.evaluateEtfSignal({json.dumps(case)})")
             py_res = update_signal.evaluate_signal(
-                qqq_price=case["qqqPrice"],
+                price=case["price"],
                 sma60=case["sma60"],
                 sma120=case["sma120"],
                 sma200=case["sma200"],
                 vix_value=case["vix"],
                 fear_greed_score=case["fearGreed"],
                 rsi14=case["rsi14"],
+                basis_ticker=case["basisTicker"],
             )
             self.assertEqual(js_res["met_count"], py_res["met_count"])
-            self.assertEqual(js_res["signal"], py_res["signal"])
+            self.assertIs(js_res["signal"], py_res["signal"])
+            self.assertEqual(js_res["signal_code"], py_res["signal_code"])
             self.assertEqual(js_res["signal_level"], py_res["signal_level"])
             self.assertEqual(
                 [c["met"] for c in js_res["conditions"]],

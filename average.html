@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>미국주식 물타기 · 평단가 계산기 (목표 평단가 역산 · 본전 상승률) | 서학툴즈</title>
-  <meta name="description" content="미국주식·ETF 추가 매수 시 신규 평단가, 총 보유 수량, 총 매수금액, 본전 회복 필요 상승률(%)을 즉시 계산하세요. 원하는 목표 평단가를 맞추기 위해 현재가에 얼마/몇 주를 더 사야 하는지 역산 기능도 무료 제공합니다.">
+  <title>미국주식 물타기 · 평단가 계산기 (QLD · SCHD · SCHG 분할매수 · 역산) | 서학툴즈</title>
+  <meta name="description" content="QLD, SCHD, SCHG 등 미국주식·ETF 추가 매수 시 신규 평단가, 총 보유 수량, 총 매수금액, 본전 회복 필요 상승률(%)을 즉시 계산하고 목표 평단가를 역산해 보세요.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="미국주식 물타기 · 평단가 계산기 &amp; 목표 평단가 역산 | 서학툴즈">
@@ -68,7 +68,7 @@
         <a href="tax.html">양도세 계산기</a>
         <a href="average.html" class="active" aria-current="page">물타기 계산기</a>
         <a href="dividend.html">배당·복리 계산기</a>
-        <a href="qld-signal.html">QLD 시그널</a>
+        <a href="qld-signal.html">3종 ETF 시그널</a>
         <a href="about.html">소개</a>
       </nav>
     </div>
@@ -85,7 +85,7 @@
       <section class="page-hero">
         <h1>미국주식 물타기 · 평단가 계산기</h1>
         <p>
-          추가 매수 수량 또는 투자금에 따른 신규 평단가와 본전 회복 필요 상승률(%)을 즉시 계산합니다.
+          QLD · SCHD · SCHG 등 미국 ETF 조정장 분할매수 시 신규 평단가와 본전 회복 필요 상승률(%)을 즉시 계산합니다.
           '목표 평단가 역산' 탭에서 원하는 평단가를 맞추기 위해 필요한 매수 수량과 금액도 확인해 보세요.
         </p>
       </section>
@@ -110,6 +110,13 @@
             <button type="button" class="btn btn-secondary btn-sm" id="avg-fwd-reset">초기화</button>
           </div>
           <p class="card-subtitle">미국주식 소수점 수량도 자유롭게 입력할 수 있습니다.</p>
+
+          <div class="preset-row">
+            <span class="preset-label">ETF 예시:</span>
+            <button type="button" class="preset-btn" data-avg-preset="qld">QLD 조정장 물타기</button>
+            <button type="button" class="preset-btn" data-avg-preset="schd">SCHD 배당주 분할매수</button>
+            <button type="button" class="preset-btn" data-avg-preset="schg">SCHG 성장주 물타기</button>
+          </div>
 
           <div class="form-grid two-col">
             <div class="field">
@@ -288,8 +295,8 @@
       <article class="card content-section prose">
         <h2>미국주식 분할매수·물타기 가이드: 평단가 관리의 원칙</h2>
         <p>
-          주가가 하락했을 때 추가 매수해 평균 매입 단가를 낮추는 <strong>물타기(분할매수)</strong>는 우량 지수 ETF(QQQ, VOO, SCHD 등)나
-          장기 성장성이 검증된 기업에 효과적인 전략입니다. 주가가 -20% 하락하면 본전 회복에 +25% 상승이 필요하고,
+          주가가 하락했을 때 추가 매수해 평균 매입 단가를 낮추는 <strong>물타기(분할매수)</strong>는 우량 지수 ETF(SCHD, SCHG, QQQ 등)나
+          장기 성장성이 검증된 자산에 효과적인 전략입니다. 주가가 -20% 하락하면 본전 회복에 +25% 상승이 필요하고,
           -50% 하락하면 +100% 상승이 필요합니다. 하락장에서 계획적으로 평단가를 낮추면 필요한 반등 폭을 크게 줄일 수 있습니다.
         </p>
 
@@ -317,7 +324,7 @@
           <details class="faq-item">
             <summary>레버리지 ETF(QLD, TQQQ 등) 물타기 시 주의할 점은 무엇인가요?</summary>
             <div class="faq-answer">
-              2배·3배 레버리지 ETF는 일일 수익률 추종 구조로 인해 횡보·급락장에서 변동성 끌림(음의 복리)이 발생합니다. 따라서 소폭 하락마다 잦은 물타기보다는 <a href="qld-signal.html">QLD / QQQ 추가매수 시그널 체커</a>처럼 VIX나 공포·탐욕 지수가 과열된 공포 구간에 진입했을 때 분할 대응하는 전략이 널리 활용됩니다.
+              2배·3배 레버리지 ETF는 일일 수익률 추종 구조로 인해 횡보·급락장에서 변동성 끌림(음의 복리)이 발생합니다. 따라서 소폭 하락마다 잦은 물타기보다는 <a href="qld-signal.html">QLD · SCHD · SCHG 추가매수 시그널 체커</a>처럼 이동평균선·VIX·공포·탐욕 지수·RSI가 과매도 공포 구간에 진입했을 때 분할 대응하는 전략이 널리 활용됩니다.
             </div>
           </details>
         </div>
@@ -509,6 +516,30 @@
           document.getElementById('wrap-add-qty').classList.toggle('hidden', addMode !== 'qty');
           document.getElementById('wrap-add-amount').classList.toggle('hidden', addMode !== 'amount');
           updateForward();
+        });
+      });
+
+      document.querySelectorAll('[data-avg-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var p = btn.getAttribute('data-avg-preset');
+          if (currency !== 'USD') {
+            currency = 'USD';
+            document.querySelectorAll('[data-avg-curr]').forEach(function (b) {
+              b.classList.toggle('active', b.getAttribute('data-avg-curr') === 'USD');
+            });
+            updateCurrencyUnits();
+          }
+          if (p === 'qld') {
+            fwdCurQty.value = 50; fwdCurAvg.value = 120; fwdAddPrice.value = 90; fwdAddQty.value = 50; fwdAddAmount.value = 4500;
+            revCurQty.value = 50; revCurAvg.value = 120; revCurPrice.value = 90; revTargetAvg.value = 100;
+          } else if (p === 'schd') {
+            fwdCurQty.value = 200; fwdCurAvg.value = 36; fwdAddPrice.value = 33; fwdAddQty.value = 100; fwdAddAmount.value = 3300;
+            revCurQty.value = 200; revCurAvg.value = 36; revCurPrice.value = 33; revTargetAvg.value = 34.5;
+          } else if (p === 'schg') {
+            fwdCurQty.value = 150; fwdCurAvg.value = 35; fwdAddPrice.value = 31; fwdAddQty.value = 100; fwdAddAmount.value = 3100;
+            revCurQty.value = 150; revCurAvg.value = 35; revCurPrice.value = 31; revTargetAvg.value = 33;
+          }
+          updateAll();
         });
       });
 

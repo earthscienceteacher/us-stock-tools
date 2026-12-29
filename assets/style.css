@@ -723,6 +723,153 @@ main {
   color: var(--danger);
 }
 
+/* Multi-ETF Signal Grid (QLD, SCHD, SCHG) */
+.market-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  padding: 10px 14px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 14px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.market-strip-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.market-strip-item strong {
+  color: var(--text);
+}
+
+.etf-signal-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 760px) {
+  .etf-signal-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.etf-signal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+
+.etf-signal-card:hover {
+  border-color: var(--primary-border);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.etf-signal-card.is-active {
+  border-color: var(--primary);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+}
+
+.etf-signal-card.is-buy {
+  border-color: var(--success-border);
+  background: linear-gradient(180deg, #ecfdf5 0%, #ffffff 70%);
+}
+
+.etf-signal-card.is-buy.is-active {
+  border-color: var(--success);
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.14);
+}
+
+.etf-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.etf-ticker-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+}
+
+.etf-ticker-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.etf-price-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.etf-price {
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.etf-met-count {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.etf-mini-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.etf-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.etf-chip.met {
+  background: var(--success-bg);
+  color: var(--success);
+  border-color: var(--success-border);
+}
+
+.etf-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+
 /* Calculator 2-Column Layout */
 .calc-layout {
   display: grid;

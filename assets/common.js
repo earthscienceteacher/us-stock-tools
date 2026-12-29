@@ -9,7 +9,7 @@
     { href: 'tax.html', label: '양도세 계산기', key: 'tax' },
     { href: 'average.html', label: '물타기 계산기', key: 'average' },
     { href: 'dividend.html', label: '배당·복리 계산기', key: 'dividend' },
-    { href: 'qld-signal.html', label: 'QLD 시그널', key: 'qld-signal' },
+    { href: 'qld-signal.html', label: '3종 ETF 시그널', key: 'qld-signal' },
     { href: 'about.html', label: '소개', key: 'about' }
   ];
 
@@ -173,7 +173,7 @@
               '<li><a href="tax.html">해외주식 양도소득세 계산기</a></li>' +
               '<li><a href="average.html">미국주식 물타기 · 평단가 계산기</a></li>' +
               '<li><a href="dividend.html">미국 ETF 배당금 · 복리 계산기</a></li>' +
-              '<li><a href="qld-signal.html">QLD / QQQ 추가매수 시그널 체커</a></li>' +
+              '<li><a href="qld-signal.html">QLD · SCHD · SCHG 시그널 체커</a></li>' +
             '</ul>' +
           '</div>' +
           '<div>' +

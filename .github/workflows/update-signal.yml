@@ -1,4 +1,4 @@
-name: Update QLD Signal Data
+name: Update ETF Signal Data (QLD, SCHD, SCHG)
 
 on:
   schedule:
@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Fetch latest QQQ, VIX, and CNN Fear & Greed data
+      - name: Fetch latest QQQ, SCHD, SCHG, VIX, and CNN Fear & Greed data
         run: python3 scripts/update_signal.py
 
       - name: Commit and push updated signal.json if changed
@@ -33,5 +33,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/signal.json
-          git commit -m "chore(data): update daily QLD signal ($(date -u +'%Y-%m-%d'))"
+          git commit -m "chore(data): update daily QLD/SCHD/SCHG signals ($(date -u +'%Y-%m-%d'))"
           git push

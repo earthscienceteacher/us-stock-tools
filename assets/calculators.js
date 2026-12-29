@@ -358,11 +358,12 @@
   }
 
   /**
-   * 4. QLD / QQQ 추가매수 시그널 판정 로직 (scripts/update_signal.py 와 동일 규칙)
+   * 4. ETF(QLD/QQQ, SCHD, SCHG) 추가매수 시그널 판정 로직 (scripts/update_signal.py 와 동일 규칙)
    */
-  function evaluateQldSignal(params) {
+  function evaluateEtfSignal(params) {
     var p = params || {};
-    var qqqPrice = toNum(p.qqqPrice, 0);
+    var basisTicker = p.basisTicker || 'QQQ';
+    var price = toNum(p.price !== undefined ? p.price : p.qqqPrice, 0);
     var sma60 = p.sma60 === null || p.sma60 === undefined || p.sma60 === '' ? null : toNum(p.sma60, NaN);
     var sma120 = p.sma120 === null || p.sma120 === undefined || p.sma120 === '' ? null : toNum(p.sma120, NaN);
     var sma200 = p.sma200 === null || p.sma200 === undefined || p.sma200 === '' ? null : toNum(p.sma200, NaN);
@@ -376,9 +377,9 @@
         ? null
         : toNum(p.rsi14, NaN);
 
-    var below60 = Number.isFinite(sma60) && sma60 > 0 && qqqPrice < sma60;
-    var below120 = Number.isFinite(sma120) && sma120 > 0 && qqqPrice < sma120;
-    var below200 = Number.isFinite(sma200) && sma200 > 0 && qqqPrice < sma200;
+    var below60 = Number.isFinite(sma60) && sma60 > 0 && price < sma60;
+    var below120 = Number.isFinite(sma120) && sma120 > 0 && price < sma120;
+    var below200 = Number.isFinite(sma200) && sma200 > 0 && price < sma200;
 
     var belowLabels = [];
     if (below60) belowLabels.push('60일');
@@ -392,8 +393,8 @@
 
     var conditions = [
       {
-        id: 'qqq_ma',
-        title: 'QQQ 이동평균선 하회',
+        id: 'ma',
+        title: basisTicker + ' 이동평균선 하회',
         rule: '60/120/200일선 중 1개 이상 하회',
         current_value: belowLabels.length + '/3 하회',
         met: maMet,
@@ -425,7 +426,7 @@
       },
       {
         id: 'rsi14',
-        title: 'QQQ RSI(14) 40 이하',
+        title: basisTicker + ' RSI(14) 40 이하',
         rule: 'Wilder RSI(14) ≤ 40',
         current_value: Number.isFinite(rsi14) ? rsi14.toFixed(2) : 'N/A',
         met: rsiMet,
@@ -456,10 +457,12 @@
     }
 
     return {
+      basis_ticker: basisTicker,
       conditions: conditions,
       met_count: metCount,
       threshold: 2,
-      signal: isBuy ? 'BUY' : 'HOLD',
+      signal: isBuy,
+      signal_code: isBuy ? 'BUY' : 'HOLD',
       signal_level: signalLevel,
       signal_label_ko: signalLabelKo,
       below_sma60: below60,
@@ -474,6 +477,7 @@
     calculateAverageDown: calculateAverageDown,
     calculateTargetAverageReverse: calculateTargetAverageReverse,
     calculateDividendCompounding: calculateDividendCompounding,
-    evaluateQldSignal: evaluateQldSignal
+    evaluateEtfSignal: evaluateEtfSignal,
+    evaluateQldSignal: evaluateEtfSignal
   };
 });

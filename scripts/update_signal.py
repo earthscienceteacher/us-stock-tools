@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Fetch QQQ, VIX, and CNN Fear & Greed indicators and generate data/signal.json.
+"""Fetch QQQ (for QLD), SCHD, SCHG, ^VIX, and CNN Fear & Greed indicators
+and generate data/signal.json.
 
-Uses Python standard library + curl (for CNN API browser-header compatibility)
-so it runs cleanly in GitHub Actions with zero third-party packages.
+Uses Python standard library + curl so it runs cleanly in GitHub Actions
+with zero third-party packages.
 """
 
 from __future__ import annotations
@@ -41,6 +42,33 @@ RATING_KO_MAP = {
     "greed": "탐욕",
     "extreme greed": "극단적 탐욕",
 }
+
+ETF_SPECS = [
+    {
+        "id": "QLD",
+        "name": "QLD (나스닥100 2배)",
+        "short_name": "QLD",
+        "basis_ticker": "QQQ",
+        "role_ko": "공격형 레버리지 (QQQ 기초지수 기준)",
+        "description_ko": "ProShares Ultra QQQ (나스닥100 일간 2배 추종) — 기초지수 QQQ 지표로 판정",
+    },
+    {
+        "id": "SCHD",
+        "name": "SCHD (미국 배당성장)",
+        "short_name": "SCHD",
+        "basis_ticker": "SCHD",
+        "role_ko": "배당성장 코어 ETF",
+        "description_ko": "Schwab U.S. Dividend Equity ETF — 우량 배당성장주 100종목",
+    },
+    {
+        "id": "SCHG",
+        "name": "SCHG (미국 대형성장)",
+        "short_name": "SCHG",
+        "basis_ticker": "SCHG",
+        "role_ko": "대형 성장주 코어 ETF",
+        "description_ko": "Schwab U.S. Large-Cap Growth ETF — 미국 대표 대형 성장주 분산",
+    },
+]
 
 
 def fetch_json_curl(url: str, headers: List[str], timeout: int = 20) -> Dict[str, Any]:
@@ -105,7 +133,6 @@ def extract_valid_series(chart_result: Dict[str, Any]) -> List[Tuple[int, float]
             continue
         series.append((int(ts), val))
 
-    # Deduplicate by UTC calendar date (keep latest value for that date)
     by_date: Dict[str, Tuple[int, float]] = {}
     for ts, val in series:
         date_str = datetime.fromtimestamp(ts, tz=timezone.utc).strftime("%Y-%m-%d")
@@ -207,17 +234,18 @@ def fetch_cnn_fear_and_greed(existing: Optional[Dict[str, Any]] = None) -> Dict[
 
 
 def evaluate_signal(
-    qqq_price: float,
+    price: float,
     sma60: Optional[float],
     sma120: Optional[float],
     sma200: Optional[float],
     vix_value: float,
     fear_greed_score: Optional[float],
     rsi14: Optional[float],
+    basis_ticker: str = "QQQ",
 ) -> Dict[str, Any]:
-    below_sma60 = sma60 is not None and qqq_price < sma60
-    below_sma120 = sma120 is not None and qqq_price < sma120
-    below_sma200 = sma200 is not None and qqq_price < sma200
+    below_sma60 = sma60 is not None and price < sma60
+    below_sma120 = sma120 is not None and price < sma120
+    below_sma200 = sma200 is not None and price < sma200
 
     below_labels: List[str] = []
     if below_sma60:
@@ -264,8 +292,8 @@ def evaluate_signal(
 
     conditions = [
         {
-            "id": "qqq_ma",
-            "title": "QQQ 이동평균선 하회",
+            "id": "ma",
+            "title": f"{basis_ticker} 이동평균선 하회",
             "rule": "60/120/200일선 중 1개 이상 하회",
             "current_value": f"{len(below_labels)}/3 하회",
             "met": ma_met,
@@ -289,7 +317,7 @@ def evaluate_signal(
         },
         {
             "id": "rsi14",
-            "title": "QQQ RSI(14) 40 이하",
+            "title": f"{basis_ticker} RSI(14) 40 이하",
             "rule": "Wilder RSI(14) ≤ 40",
             "current_value": f"{rsi14:.2f}" if rsi14 is not None else "N/A",
             "met": rsi_met,
@@ -316,13 +344,77 @@ def evaluate_signal(
         "conditions": conditions,
         "met_count": met_count,
         "threshold": 2,
-        "signal": "BUY" if is_buy else "HOLD",
+        "signal": is_buy,
+        "signal_code": "BUY" if is_buy else "HOLD",
         "signal_level": signal_level,
         "signal_label_ko": signal_label_ko,
         "below_sma60": below_sma60,
         "below_sma120": below_sma120,
         "below_sma200": below_sma200,
         "below_ma_count": len(below_labels),
+    }
+
+
+def build_etf_entry(
+    spec: Dict[str, str],
+    vix_value: float,
+    fear_greed_score: Optional[float],
+) -> Dict[str, Any]:
+    ticker = spec["basis_ticker"]
+    result = fetch_yahoo_chart(ticker, range_str="2y", interval="1d")
+    series = extract_valid_series(result)
+    if len(series) < 200:
+        raise RuntimeError(f"Expected >= 200 trading days for {ticker}, got {len(series)}")
+
+    closes = [val for _, val in series]
+    latest_ts, price = series[-1]
+    prev_price = series[-2][1] if len(series) >= 2 else price
+    change_pct = ((price - prev_price) / prev_price) * 100.0 if prev_price else 0.0
+    trade_date = datetime.fromtimestamp(latest_ts, tz=timezone.utc).strftime("%Y-%m-%d")
+
+    sma60 = calc_sma(closes, 60)
+    sma120 = calc_sma(closes, 120)
+    sma200 = calc_sma(closes, 200)
+    rsi14 = calc_wilder_rsi(closes, 14)
+
+    eval_result = evaluate_signal(
+        price=price,
+        sma60=sma60,
+        sma120=sma120,
+        sma200=sma200,
+        vix_value=vix_value,
+        fear_greed_score=fear_greed_score,
+        rsi14=rsi14,
+        basis_ticker=ticker,
+    )
+
+    return {
+        "id": spec["id"],
+        "name": spec["name"],
+        "short_name": spec["short_name"],
+        "basis_ticker": ticker,
+        "role_ko": spec["role_ko"],
+        "description_ko": spec["description_ko"],
+        "price": round(price, 2),
+        "previous_close": round(prev_price, 2),
+        "change_pct": round(change_pct, 2),
+        "date": trade_date,
+        "sma60": round(sma60, 2) if sma60 is not None else None,
+        "sma120": round(sma120, 2) if sma120 is not None else None,
+        "sma200": round(sma200, 2) if sma200 is not None else None,
+        "below_sma60": eval_result["below_sma60"],
+        "below_sma120": eval_result["below_sma120"],
+        "below_sma200": eval_result["below_sma200"],
+        "below_ma_count": eval_result["below_ma_count"],
+        "rsi14": round(rsi14, 2) if rsi14 is not None else None,
+        "sample_days": len(closes),
+        "conditions": eval_result["conditions"],
+        "met_count": eval_result["met_count"],
+        "threshold": eval_result["threshold"],
+        "signal": eval_result["signal"],
+        "signal_code": eval_result["signal_code"],
+        "signal_level": eval_result["signal_level"],
+        "signal_label_ko": eval_result["signal_label_ko"],
     }
 
 
@@ -338,22 +430,6 @@ def load_existing_signal() -> Optional[Dict[str, Any]]:
 def main() -> int:
     existing = load_existing_signal() or {}
 
-    qqq_result = fetch_yahoo_chart("QQQ", range_str="2y", interval="1d")
-    qqq_series = extract_valid_series(qqq_result)
-    if len(qqq_series) < 200:
-        raise RuntimeError(f"Expected >= 200 QQQ trading days, got {len(qqq_series)}")
-
-    qqq_closes = [val for _, val in qqq_series]
-    latest_qqq_ts, qqq_price = qqq_series[-1]
-    prev_qqq_price = qqq_series[-2][1] if len(qqq_series) >= 2 else qqq_price
-    qqq_change_pct = ((qqq_price - prev_qqq_price) / prev_qqq_price) * 100.0 if prev_qqq_price else 0.0
-    qqq_date = datetime.fromtimestamp(latest_qqq_ts, tz=timezone.utc).strftime("%Y-%m-%d")
-
-    sma60 = calc_sma(qqq_closes, 60)
-    sma120 = calc_sma(qqq_closes, 120)
-    sma200 = calc_sma(qqq_closes, 200)
-    rsi14 = calc_wilder_rsi(qqq_closes, 14)
-
     vix_result = fetch_yahoo_chart("^VIX", range_str="1mo", interval="1d")
     vix_series = extract_valid_series(vix_result)
     if not vix_series:
@@ -366,36 +442,27 @@ def main() -> int:
 
     fg_data = fetch_cnn_fear_and_greed(existing.get("fear_and_greed"))
 
-    eval_result = evaluate_signal(
-        qqq_price=qqq_price,
-        sma60=sma60,
-        sma120=sma120,
-        sma200=sma200,
-        vix_value=vix_value,
-        fear_greed_score=fg_data.get("score"),
-        rsi14=rsi14,
-    )
+    etfs: Dict[str, Dict[str, Any]] = {}
+    etf_order: List[str] = []
+    for spec in ETF_SPECS:
+        entry = build_etf_entry(spec, vix_value=vix_value, fear_greed_score=fg_data.get("score"))
+        etfs[spec["id"]] = entry
+        etf_order.append(spec["id"])
 
+    buy_etfs = [eid for eid in etf_order if etfs[eid]["signal"]]
     now_utc = datetime.now(timezone.utc)
     now_kst = now_utc.astimezone(KST)
+
+    qld_entry = etfs["QLD"]
 
     output = {
         "updated_at": now_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "updated_at_kst": now_kst.strftime("%Y-%m-%d %H:%M KST"),
-        "qqq": {
-            "price": round(qqq_price, 2),
-            "previous_close": round(prev_qqq_price, 2),
-            "change_pct": round(qqq_change_pct, 2),
-            "date": qqq_date,
-            "sma60": round(sma60, 2) if sma60 is not None else None,
-            "sma120": round(sma120, 2) if sma120 is not None else None,
-            "sma200": round(sma200, 2) if sma200 is not None else None,
-            "below_sma60": eval_result["below_sma60"],
-            "below_sma120": eval_result["below_sma120"],
-            "below_sma200": eval_result["below_sma200"],
-            "below_ma_count": eval_result["below_ma_count"],
-            "rsi14": round(rsi14, 2) if rsi14 is not None else None,
-            "sample_days": len(qqq_closes),
+        "etf_order": etf_order,
+        "summary": {
+            "total_etfs": len(etf_order),
+            "buy_count": len(buy_etfs),
+            "buy_etfs": buy_etfs,
         },
         "vix": {
             "value": round(vix_value, 2),
@@ -404,12 +471,30 @@ def main() -> int:
             "date": vix_date,
         },
         "fear_and_greed": fg_data,
-        "conditions": eval_result["conditions"],
-        "met_count": eval_result["met_count"],
-        "threshold": eval_result["threshold"],
-        "signal": eval_result["signal"],
-        "signal_level": eval_result["signal_level"],
-        "signal_label_ko": eval_result["signal_label_ko"],
+        "etfs": etfs,
+        # Top-level QQQ/QLD summary fields preserved for backward compatibility
+        "qqq": {
+            "price": qld_entry["price"],
+            "previous_close": qld_entry["previous_close"],
+            "change_pct": qld_entry["change_pct"],
+            "date": qld_entry["date"],
+            "sma60": qld_entry["sma60"],
+            "sma120": qld_entry["sma120"],
+            "sma200": qld_entry["sma200"],
+            "below_sma60": qld_entry["below_sma60"],
+            "below_sma120": qld_entry["below_sma120"],
+            "below_sma200": qld_entry["below_sma200"],
+            "below_ma_count": qld_entry["below_ma_count"],
+            "rsi14": qld_entry["rsi14"],
+            "sample_days": qld_entry["sample_days"],
+        },
+        "conditions": qld_entry["conditions"],
+        "met_count": qld_entry["met_count"],
+        "threshold": qld_entry["threshold"],
+        "signal": qld_entry["signal"],
+        "signal_code": qld_entry["signal_code"],
+        "signal_level": qld_entry["signal_level"],
+        "signal_label_ko": qld_entry["signal_label_ko"],
     }
 
     DATA_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -417,11 +502,14 @@ def main() -> int:
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+
+    parts = [
+        f"{eid}({etfs[eid]['basis_ticker']}=${etfs[eid]['price']}, RSI={etfs[eid]['rsi14']}, Met={etfs[eid]['met_count']}/4, signal={etfs[eid]['signal']})"
+        for eid in etf_order
+    ]
     print(
-        f"Updated {DATA_PATH} | QQQ=${output['qqq']['price']} "
-        f"RSI14={output['qqq']['rsi14']} VIX={output['vix']['value']} "
-        f"F&G={output['fear_and_greed']['score']} "
-        f"Met={output['met_count']}/4 ({output['signal']})"
+        f"Updated {DATA_PATH} | VIX={output['vix']['value']} F&G={output['fear_and_greed']['score']} | "
+        + " | ".join(parts)
     )
     return 0
 

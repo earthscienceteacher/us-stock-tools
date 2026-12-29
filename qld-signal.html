@@ -3,24 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QLD / QQQ 추가매수 시그널 체커 (이평선 · VIX · 공포탐욕 · RSI) | 서학툴즈</title>
-  <meta name="description" content="QQQ 60·120·200일 이동평균선 하회, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, Wilder RSI(14) 40 이하 등 4가지 조건으로 QLD·QQQ 추가매수 시그널을 매일 자동 점검하고 수동 시뮬레이션해 보세요.">
+  <title>QLD · SCHD · SCHG 추가매수 시그널 체커 (이평선 · VIX · 공포탐욕 · RSI) | 서학툴즈</title>
+  <meta name="description" content="QLD(QQQ 기준), SCHD, SCHG 3대 미국 ETF의 60·120·200일 이동평균선 하회, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, Wilder RSI(14) 40 이하 조건을 매일 자동 점검하고 ETF별 수동 시뮬레이션을 해보세요.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ko_KR">
-  <meta property="og:title" content="QLD / QQQ 추가매수 시그널 체커 &amp; 수동 시뮬레이터 | 서학툴즈">
-  <meta property="og:description" content="4가지 과매도·공포 지표 중 2개 이상 충족 시 추가매수 시그널을 표시합니다. 매일 자동 업데이트 및 수동 테스트 지원.">
+  <meta property="og:title" content="QLD · SCHD · SCHG 추가매수 시그널 체커 &amp; 수동 시뮬레이터 | 서학툴즈">
+  <meta property="og:description" content="QLD(QQQ 기준), SCHD, SCHG 3종 ETF의 4가지 과매도·공포 조건을 한눈에 비교하고 2개 이상 충족 시 추가매수 시그널을 확인하세요.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/style.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "QLD / QQQ 추가매수 시그널 체커",
+    "name": "QLD · SCHD · SCHG 추가매수 시그널 체커",
     "applicationCategory": "FinanceApplication",
     "operatingSystem": "All",
     "inLanguage": "ko-KR",
     "isAccessibleForFree": true,
-    "description": "QQQ 이동평균선(60/120/200일), VIX, CNN 공포·탐욕 지수, QQQ RSI(14) 4대 지표를 점검해 QLD 및 QQQ 분할 추가매수 시그널을 판별하는 무료 도구"
+    "description": "QLD(QQQ 기준), SCHD, SCHG 3종 미국 ETF의 60/120/200일 이동평균선, VIX, CNN 공포·탐욕 지수, RSI(14) 4대 지표를 점검해 추가매수 시그널을 판별하는 무료 도구"
   }
   </script>
   <script type="application/ld+json">
@@ -30,10 +30,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "왜 QLD 자체 가격이 아니라 QQQ 지표를 기준으로 시그널을 보나요?",
+        "name": "QLD, SCHD, SCHG 각각의 시그널은 어떤 티커 데이터로 계산되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "QLD는 나스닥100 지수(QQQ) 일일 수익률의 2배를 추종하는 레버리지 ETF입니다. 레버리지 상품은 변동성 끌림(음의 복리)으로 장기 이동평균선이나 RSI가 왜곡될 수 있으므로, 기초 지수인 QQQ의 기술적 지표와 시장 심리 지표(VIX, 공포·탐욕 지수)를 함께 보는 것이 일반적입니다."
+          "text": "QLD는 2배 레버리지 왜곡을 피하기 위해 기초지수인 QQQ 일봉을 기준으로 이동평균선과 RSI(14)를 산출하며, SCHD와 SCHG는 각각 SCHD, SCHG 실제 일봉 데이터로 계산합니다. VIX와 CNN 공포·탐욕 지수는 시장 공통 지표로 3종 모두에 동일하게 적용됩니다."
         }
       },
       {
@@ -41,7 +41,7 @@
         "name": "4가지 조건 중 몇 개 이상 충족되면 추가매수 시그널인가요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "총 4개 조건(QQQ 60/120/200일선 하회, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, QQQ RSI(14) 40 이하) 중 2개 이상 충족 시 '추가매수 시그널', 3개 이상 충족 시 '강력 추가매수 시그널' 배지가 표시됩니다."
+          "text": "각 ETF별로 4개 조건(60/120/200일선 하회, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, Wilder RSI(14) 40 이하) 중 2개 이상 충족 시 '추가매수 시그널(signal: true)', 3개 이상 충족 시 '강력 추가매수 시그널' 배지가 표시됩니다."
         }
       },
       {
@@ -49,7 +49,7 @@
         "name": "데이터는 얼마나 자주 자동 갱신되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "미국 증시 정규장 마감 후인 매주 화~토 오전 7시(KST)에 GitHub Actions 자동 파이프라인이 Yahoo Finance와 CNN 공포·탐욕 지수 데이터를 수집해 갱신합니다."
+          "text": "미국 증시 정규장 마감 후인 매주 화~토 오전 7시(KST)에 GitHub Actions 자동 파이프라인이 Yahoo Finance(QQQ, SCHD, SCHG, ^VIX)와 CNN 공포·탐욕 지수 데이터를 수집해 갱신합니다."
         }
       }
     ]
@@ -68,7 +68,7 @@
         <a href="tax.html">양도세 계산기</a>
         <a href="average.html">물타기 계산기</a>
         <a href="dividend.html">배당·복리 계산기</a>
-        <a href="qld-signal.html" class="active" aria-current="page">QLD 시그널</a>
+        <a href="qld-signal.html" class="active" aria-current="page">3종 ETF 시그널</a>
         <a href="about.html">소개</a>
       </nav>
     </div>
@@ -79,49 +79,70 @@
       <nav class="breadcrumb" aria-label="현재 위치">
         <a href="index.html">홈</a>
         <span>/</span>
-        <span>QLD / QQQ 추가매수 시그널 체커</span>
+        <span>QLD · SCHD · SCHG 추가매수 시그널 체커</span>
       </nav>
 
       <section class="page-hero">
-        <h1>QLD / QQQ 추가매수 시그널 체커</h1>
+        <h1>QLD · SCHD · SCHG 추가매수 시그널 체커</h1>
         <p>
-          나스닥100(QQQ) 기술적 과매도 지표와 시장 공포 지표 4가지를 종합해 추가매수 타이밍을 객관적으로 점검합니다.
-          4개 조건 중 <strong>2개 이상 충족</strong> 시 추가매수 시그널이 활성화됩니다.
+          서학개미 핵심 3대 ETF(<strong>QLD</strong> · <strong>SCHD</strong> · <strong>SCHG</strong>)의 이동평균선·RSI(14)와
+          시장 공포 지표(VIX · CNN 공포·탐욕 지수)를 매일 자동 비교합니다.
+          각 ETF별로 4개 조건 중 <strong>2개 이상 충족</strong> 시 추가매수 시그널이 활성화됩니다.
         </p>
       </section>
 
-      <!-- 실시간 자동 수집 시그널 보드 -->
-      <section class="signal-banner" aria-labelledby="live-signal-heading">
+      <!-- 상단 3종 ETF 한눈에 비교 -->
+      <section class="signal-banner" aria-labelledby="compare-3etf-heading">
         <div class="signal-banner-top">
           <div class="signal-banner-title">
-            <h2 id="live-signal-heading">최신 시장 기준 자동 시그널</h2>
-            <span id="live-signal-badge" class="badge badge-neutral">불러오는 중...</span>
+            <h2 id="compare-3etf-heading">3종 ETF 시그널 한눈에 비교</h2>
+            <span id="summary-signal-badge" class="badge badge-neutral">불러오는 중...</span>
           </div>
           <div class="signal-meta" id="live-signal-updated">데이터 로드 중...</div>
         </div>
 
-        <div class="calc-layout" style="grid-template-columns: 1fr;">
-          <div class="kpi-grid">
-            <div class="kpi-card">
-              <div class="kpi-label">QQQ 종가 (<span id="live-qqq-date">-</span>)</div>
-              <div class="kpi-value num" id="live-qqq-price">-</div>
-              <div class="kpi-sub" id="live-qqq-chg">전일 대비 -</div>
+        <div class="etf-signal-grid" id="compare-etf-cards">
+          <!-- JS로 클릭 가능한 QLD, SCHD, SCHG 비교 카드 렌더링 -->
+        </div>
+      </section>
+
+      <!-- 선택된 ETF 상세 분석 보드 -->
+      <section class="signal-banner" aria-labelledby="live-signal-heading">
+        <div class="signal-banner-top">
+          <div>
+            <div class="tab-group" role="tablist" aria-label="ETF 선택" style="margin-bottom: 10px;">
+              <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-etf-tab="QLD">QLD (QQQ 기준)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-etf-tab="SCHD">SCHD (배당성장)</button>
+              <button type="button" class="tab-btn" role="tab" aria-selected="false" data-etf-tab="SCHG">SCHG (대형성장)</button>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label">VIX 공포지수</div>
-              <div class="kpi-value num" id="live-vix-val">-</div>
-              <div class="kpi-sub" id="live-vix-chg">기준: 20 이상</div>
+            <div class="signal-banner-title">
+              <h2 id="live-signal-heading">QLD (나스닥100 2배) 상세 시그널</h2>
+              <span id="live-signal-badge" class="badge badge-neutral">불러오는 중...</span>
             </div>
-            <div class="kpi-card">
-              <div class="kpi-label">CNN 공포·탐욕 지수</div>
-              <div class="kpi-value num" id="live-fg-val">-</div>
-              <div class="kpi-sub" id="live-fg-rating">기준: 45 이하</div>
-            </div>
-            <div class="kpi-card">
-              <div class="kpi-label">QQQ Wilder RSI(14)</div>
-              <div class="kpi-value num" id="live-rsi-val">-</div>
-              <div class="kpi-sub">기준: 40 이하</div>
-            </div>
+            <div class="signal-meta mt-12" id="live-etf-desc" style="margin-top: 4px;">기준 티커 지표를 불러오는 중입니다.</div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label"><span id="live-ticker-label">QQQ</span> 종가 (<span id="live-price-date">-</span>)</div>
+            <div class="kpi-value num" id="live-etf-price">-</div>
+            <div class="kpi-sub" id="live-etf-chg">전일 대비 -</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">VIX 공포지수</div>
+            <div class="kpi-value num" id="live-vix-val">-</div>
+            <div class="kpi-sub" id="live-vix-chg">기준: 20 이상</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">CNN 공포·탐욕 지수</div>
+            <div class="kpi-value num" id="live-fg-val">-</div>
+            <div class="kpi-sub" id="live-fg-rating">기준: 45 이하</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label"><span id="live-rsi-ticker-label">QQQ</span> Wilder RSI(14)</div>
+            <div class="kpi-value num" id="live-rsi-val">-</div>
+            <div class="kpi-sub">기준: 40 이하</div>
           </div>
         </div>
 
@@ -132,7 +153,7 @@
         <div class="card mt-16" style="padding: 16px; background: var(--surface-elevated);">
           <div class="flex-between">
             <div>
-              <strong style="font-size: 0.92rem;">QQQ 이동평균선 괴리율 상세</strong>
+              <strong style="font-size: 0.92rem;" id="live-ma-title">QQQ 이동평균선 괴리율 상세</strong>
               <div class="ma-pills" id="live-ma-pills"></div>
             </div>
             <div id="live-fg-gauge" style="min-width: 200px;"></div>
@@ -144,11 +165,11 @@
       <section class="card content-section" aria-labelledby="sim-heading">
         <div class="flex-between">
           <div>
-            <h2 class="card-title" id="sim-heading">수동 입력 시그널 시뮬레이터</h2>
-            <p class="card-subtitle" style="margin-bottom: 0;">직접 장중 지표나 가상 하락장 수치를 입력해 시그널 변화를 테스트해 보세요.</p>
+            <h2 class="card-title" id="sim-heading">수동 입력 시그널 시뮬레이터 (<span id="sim-etf-name">QLD · QQQ 기준</span>)</h2>
+            <p class="card-subtitle" style="margin-bottom: 0;">현재 선택된 ETF의 장중 주가나 가상 하락장 수치를 직접 입력해 시그널 변화를 테스트해 보세요.</p>
           </div>
           <div class="preset-row" style="margin-bottom: 0;">
-            <button type="button" class="preset-btn" id="sim-load-live">최신 데이터 불러오기</button>
+            <button type="button" class="preset-btn" id="sim-load-live">선택 ETF 최신값 불러오기</button>
             <button type="button" class="preset-btn" data-sim-preset="crash">급락장 시뮬레이션</button>
             <button type="button" class="preset-btn" data-sim-preset="pullback">단기 조정(2개 충족)</button>
             <button type="button" class="preset-btn" data-sim-preset="calm">평온한 상승장</button>
@@ -158,28 +179,28 @@
         <div class="calc-layout mt-16">
           <div class="form-grid two-col">
             <div class="field">
-              <label for="sim-qqq">QQQ 현재가 ($)</label>
+              <label for="sim-price"><span class="sim-ticker-txt">QQQ</span> 현재가 ($)</label>
               <div class="input-wrap has-prefix">
                 <span class="input-prefix">$</span>
-                <input type="number" id="sim-qqq" step="0.01" value="650">
+                <input type="number" id="sim-price" step="0.01" value="650">
               </div>
             </div>
             <div class="field">
-              <label for="sim-sma60">QQQ 60일 이평선 ($)</label>
+              <label for="sim-sma60"><span class="sim-ticker-txt">QQQ</span> 60일 이평선 ($)</label>
               <div class="input-wrap has-prefix">
                 <span class="input-prefix">$</span>
                 <input type="number" id="sim-sma60" step="0.01" value="680">
               </div>
             </div>
             <div class="field">
-              <label for="sim-sma120">QQQ 120일 이평선 ($)</label>
+              <label for="sim-sma120"><span class="sim-ticker-txt">QQQ</span> 120일 이평선 ($)</label>
               <div class="input-wrap has-prefix">
                 <span class="input-prefix">$</span>
                 <input type="number" id="sim-sma120" step="0.01" value="695">
               </div>
             </div>
             <div class="field">
-              <label for="sim-sma200">QQQ 200일 이평선 ($)</label>
+              <label for="sim-sma200"><span class="sim-ticker-txt">QQQ</span> 200일 이평선 ($)</label>
               <div class="input-wrap has-prefix">
                 <span class="input-prefix">$</span>
                 <input type="number" id="sim-sma200" step="0.01" value="690">
@@ -198,7 +219,7 @@
               </div>
             </div>
             <div class="field">
-              <label for="sim-rsi">QQQ RSI(14) (≤ 40)</label>
+              <label for="sim-rsi"><span class="sim-ticker-txt">QQQ</span> RSI(14) (≤ 40)</label>
               <div class="input-wrap">
                 <input type="number" id="sim-rsi" min="0" max="100" step="0.1" value="36.5">
               </div>
@@ -220,46 +241,48 @@
         </div>
       </section>
 
-      <!-- ADSENSE_SLOT: QLD 시그널 페이지 하단 반응형 광고 슬롯 -->
+      <!-- ADSENSE_SLOT: 3종 ETF 시그널 페이지 하단 반응형 광고 슬롯 -->
       <div class="ad-slot" aria-label="광고 영역">
         <span class="ad-slot-label">Sponsored</span>
         <span>AdSense 반응형 광고 슬롯 (qld-signal.html)</span>
       </div>
 
-      <!-- 4대 지표 해석 가이드 & FAQ -->
+      <!-- 3대 ETF & 4대 지표 해석 가이드 & FAQ -->
       <article class="card content-section prose">
-        <h2>QLD / QQQ 추가매수 4대 지표 해석 가이드</h2>
+        <h2>QLD · SCHD · SCHG 3대 ETF 특징과 4대 추가매수 지표 해석</h2>
         <p>
-          QLD(ProShares Ultra QQQ)는 나스닥100 지수 일간 수익률의 2배를 추종하는 대표 미국 레버리지 ETF입니다.
-          장기 우상향하는 나스닥100의 특성상 조정장에서 분할 추가매수하는 전략이 많은 서학개미들에게 사랑받지만,
-          감정에 휘둘려 고점에서 추격 매수하거나 공포에 투매하는 실수를 막기 위해 객관적인 4대 체크리스트를 함께 점검하는 것이 좋습니다.
+          <strong>QLD(나스닥100 2배 레버리지)</strong>, <strong>SCHD(미국 배당성장 100종목)</strong>,
+          <strong>SCHG(미국 대형 성장주)</strong>는 서로 다른 성격의 자산군으로, 시장 국면에 따라 가격 조정과 과매도 시점이 다르게 나타납니다.
+          예를 들어 기술주 중심 조정장에서는 QQQ(QLD)와 SCHG가 먼저 이동평균선을 하회하고 RSI가 하락하는 반면,
+          가치·배당주 순환매나 경기 침체 우려 국면에서는 SCHD가 더 큰 할인 구간에 진입하기도 합니다.
         </p>
 
+        <h3>4가지 공통 추가매수 판정 기준</h3>
         <ul>
-          <li><strong>1. QQQ 60 / 120 / 200일 이동평균선 하회:</strong> 60일선(분기 추세), 120일선(반기 추세), 200일선(장기 추세)은 기관 투자자들이 핵심 지지선으로 보는 가격대입니다. QQQ 종가가 이 중 하나 이상을 하회하면 단기·중기 조정 국면 진입으로 판단하며, 하회한 이평선 개수가 많을수록 깊은 조정 구간을 의미합니다.</li>
-          <li><strong>2. VIX 공포지수 20 이상:</strong> S&amp;P500 옵션 내재변동성을 측정하는 VIX는 평소 12~16 구간에서 안정적으로 움직입니다. VIX가 20을 넘어서면 시장의 경계심과 변동성이 뚜렷하게 커졌다는 신호이며, 30 이상은 강한 패닉 구간으로 해석합니다.</li>
-          <li><strong>3. CNN 공포·탐욕 지수 Fear 구간(45 이하):</strong> 모멘텀, 주가 강도, 풋/콜 옵션 비율, 정크본드 수요 등 7개 시장 심리를 0~100점으로 집계합니다. 45 이하는 '공포(Fear)', 25 이하는 '극단적 공포(Extreme Fear)' 구간으로 역발상 분할매수 후보 구간이 됩니다.</li>
-          <li><strong>4. QQQ Wilder RSI(14) 40 이하:</strong> 최근 14거래일 상승폭과 하락폭의 상대강도를 측정합니다. 나스닥100 같은 대형 지수 ETF는 RSI 30 이하까지 떨어지는 빈도가 낮기 때문에, 40 이하 진입만으로도 유의미한 단기 과매도 신호로 활용됩니다.</li>
+          <li><strong>1. 60 / 120 / 200일 이동평균선 하회:</strong> 각 ETF의 기준 티커(QLD는 QQQ, SCHD는 SCHD, SCHG는 SCHG) 종가가 60일·120일·200일 단순이동평균선 중 하나 이상을 하회하면 조정 구간 진입으로 판정합니다.</li>
+          <li><strong>2. VIX 공포지수 20 이상:</strong> S&amp;P500 옵션 변동성 지수(VIX)가 20을 넘어서면 시장 전반의 불확실성과 변동성이 확대된 구간으로 판단합니다.</li>
+          <li><strong>3. CNN 공포·탐욕 지수 Fear 구간(45 이하):</strong> 7개 시장 심리 지표를 종합한 점수가 45 이하(공포/극단적 공포)일 때 역발상 분할매수 후보 구간으로 활용합니다.</li>
+          <li><strong>4. Wilder RSI(14) 40 이하:</strong> 최근 14거래일 상대강도지수(RSI)가 40 이하로 내려가면 단기 매도 압력이 과도하게 누적된 과매도 근접 신호로 봅니다.</li>
         </ul>
 
         <h3>자주 묻는 질문 (FAQ)</h3>
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>2개 이상 시그널이 뜨면 보유 현금을 한 번에 매수해야 하나요?</summary>
+            <summary>왜 QLD만 실제 주가가 아닌 QQQ 지표로 계산하나요?</summary>
             <div class="faq-answer">
-              아니요. 시그널 충족은 '과매도·공포 구간 진입'을 알려주는 객관적 참고 지표일 뿐 바닥을 보장하지 않습니다. 2개 충족 시 소액 분할매수, 3~4개 충족 시 비중을 점진적으로 늘리는 등 사전에 정한 분할매수 규칙에 따라 리스크를 관리하는 것이 중요합니다.
+              QLD는 나스닥100(QQQ) 일간 수익률의 2배를 추종하는 레버리지 ETF이므로 횡보·급락장에서 일일 복리(변동성 끌림)로 인해 장기 이동평균선과 RSI가 왜곡될 수 있습니다. 따라서 원지수 ETF인 QQQ의 기술적 지표로 과매도 여부를 판별하는 것이 보다 객관적입니다.
             </div>
           </details>
           <details class="faq-item">
-            <summary>CNN 공포·탐욕 지수가 '일시 조회 불가'로 표시될 때는 어떻게 하나요?</summary>
+            <summary>2개 이상 시그널이 뜨면 보유 현금을 한 번에 매수해야 하나요?</summary>
             <div class="faq-answer">
-              외부 API 일시 장애가 발생하면 직전 정상 수집 값을 보존하거나 조회 불가로 표시합니다. 이 경우 위 수동 입력 시뮬레이터에 CNN 공식 페이지의 현재 점수를 직접 입력해 즉시 판정 결과를 확인하실 수 있습니다.
+              아니요. 시그널 충족은 '과매도·공포 구간 진입'을 알려주는 참고 지표일 뿐 저점을 보장하지 않습니다. 특히 QLD 같은 레버리지 ETF는 2개 충족 시 소액 1차 매수, 3~4개 충족 시 추가 분할매수 등 자금 관리 규칙과 <a href="average.html">물타기·평단가 계산기</a>를 함께 활용하시는 것이 안전합니다.
             </div>
           </details>
           <details class="faq-item">
             <summary>본 시그널은 투자 자문이나 매매 권유인가요?</summary>
             <div class="faq-answer">
-              아닙니다. 본 페이지의 모든 수치와 배지는 공개 시장 데이터를 정해진 수식으로 단순 시각화한 참고 정보이며, 특정 ETF의 매수·매도를 권유하지 않습니다. 레버리지 ETF는 원금 손실 위험이 크므로 반드시 본인의 투자 성향과 책임하에 판단하시기 바랍니다.
+              아닙니다. 본 페이지의 모든 수치와 배지는 공개 시장 데이터를 정해진 수식으로 단순 시각화한 참고 정보이며, 특정 ETF의 매수·매도를 권유하지 않습니다. 모든 투자 판단과 손익의 책임은 투자자 본인에게 있습니다.
             </div>
           </details>
         </div>
@@ -283,15 +306,41 @@
       var Calc = window.USStockCalc;
       var UI = window.USStockUI;
       var Charts = window.USStockCharts;
-      var liveData = null;
 
-      var simQqq = document.getElementById('sim-qqq');
+      var liveData = null;
+      var selectedEtfId = 'QLD';
+
+      var CHIP_LABELS = { ma: '이평선', vix: 'VIX', fear_greed: '공탐', rsi14: 'RSI' };
+      var FALLBACK_BASIS = { QLD: 'QQQ', SCHD: 'SCHD', SCHG: 'SCHG' };
+
+      var simPrice = document.getElementById('sim-price');
       var simSma60 = document.getElementById('sim-sma60');
       var simSma120 = document.getElementById('sim-sma120');
       var simSma200 = document.getElementById('sim-sma200');
       var simVix = document.getElementById('sim-vix');
       var simFg = document.getElementById('sim-fg');
       var simRsi = document.getElementById('sim-rsi');
+
+      function getInitialEtfFromUrl() {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          var q = (params.get('etf') || '').toUpperCase();
+          if (q === 'QLD' || q === 'SCHD' || q === 'SCHG') return q;
+        } catch (e) {}
+        return 'QLD';
+      }
+
+      function getSelectedItem() {
+        if (liveData && liveData.etfs && liveData.etfs[selectedEtfId]) {
+          return liveData.etfs[selectedEtfId];
+        }
+        return null;
+      }
+
+      function getCurrentBasisTicker() {
+        var item = getSelectedItem();
+        return item ? item.basis_ticker : (FALLBACK_BASIS[selectedEtfId] || 'QQQ');
+      }
 
       function renderMaPill(label, price, sma) {
         if (sma == null || price == null) return '';
@@ -305,25 +354,107 @@
         );
       }
 
-      function renderLiveBoard(data) {
-        liveData = data;
-        var qqq = data.qqq || {};
-        var vix = data.vix || {};
-        var fg = data.fear_and_greed || {};
+      function renderCompareCards() {
+        if (!liveData) return;
+        var etfs = liveData.etfs || {};
+        var order = liveData.etf_order || ['QLD', 'SCHD', 'SCHG'];
+        var summary = liveData.summary || { buy_count: 0, buy_etfs: [], total_etfs: order.length };
+
+        var sumBadge = document.getElementById('summary-signal-badge');
+        if (summary.buy_count > 0) {
+          sumBadge.className = 'badge badge-buy';
+          sumBadge.textContent = '매수 시그널 ' + summary.buy_count + '종 (' + summary.buy_etfs.join(' · ') + ')';
+        } else {
+          sumBadge.className = 'badge badge-neutral';
+          sumBadge.textContent = '3종 모두 관망 (0/3 매수 시그널)';
+        }
+
+        var container = document.getElementById('compare-etf-cards');
+        container.innerHTML = order.map(function (id) {
+          var item = etfs[id];
+          if (!item) return '';
+          var active = id === selectedEtfId;
+          var chgText = item.change_pct != null ? UI.formatPercent(item.change_pct, 2, true) : '-';
+          var chgCls = item.change_pct >= 0 ? 'text-up' : 'text-down';
+          var basisNote = item.basis_ticker !== item.id
+            ? '기준: ' + item.basis_ticker + ' · ' + item.role_ko
+            : item.role_ko;
+          var chips = (item.conditions || []).map(function (c) {
+            return '<span class="etf-chip ' + (c.met ? 'met' : '') + '">' + (CHIP_LABELS[c.id] || c.id) + (c.met ? ' ✓' : '') + '</span>';
+          }).join('');
+
+          return (
+            '<button type="button" class="etf-signal-card ' + (item.signal ? 'is-buy ' : '') + (active ? 'is-active' : '') + '" data-select-etf="' + id + '">' +
+              '<div class="etf-card-top">' +
+                '<div>' +
+                  '<div class="etf-ticker-title">' + UI.escapeHtml(item.short_name || id) + '</div>' +
+                  '<div class="etf-ticker-sub">' + UI.escapeHtml(basisNote) + '</div>' +
+                '</div>' +
+                '<span class="' + UI.getSignalBadgeClass(item.signal_level) + '">' + UI.escapeHtml(item.signal_label_ko) + '</span>' +
+              '</div>' +
+              '<div class="etf-price-row">' +
+                '<div>' +
+                  '<span class="etf-price num">' + UI.formatUSD(item.price, 2) + '</span> ' +
+                  '<span class="num ' + chgCls + '" style="font-size:0.82rem;font-weight:700">' + chgText + '</span>' +
+                '</div>' +
+                '<span class="etf-met-count num">' + item.met_count + ' / 4 충족</span>' +
+              '</div>' +
+              '<div class="etf-mini-chips">' + chips + '</div>' +
+              '<div class="etf-card-footer">' +
+                '<span>RSI(14) ' + (item.rsi14 != null ? Number(item.rsi14).toFixed(1) : '-') + ' · 이평 하회 ' + item.below_ma_count + '/3</span>' +
+                '<strong style="color:var(--primary)">' + (active ? '현재 선택됨' : '선택하여 분석 →') + '</strong>' +
+              '</div>' +
+            '</button>'
+          );
+        }).join('');
+
+        container.querySelectorAll('[data-select-etf]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectEtf(btn.getAttribute('data-select-etf'));
+          });
+        });
+      }
+
+      function renderSelectedDetail() {
+        var item = getSelectedItem();
+        var basis = getCurrentBasisTicker();
+
+        document.querySelectorAll('[data-etf-tab]').forEach(function (btn) {
+          var active = btn.getAttribute('data-etf-tab') === selectedEtfId;
+          btn.classList.toggle('active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        document.querySelectorAll('.sim-ticker-txt').forEach(function (el) {
+          el.textContent = basis;
+        });
+        document.getElementById('sim-etf-name').textContent =
+          selectedEtfId === basis ? selectedEtfId : (selectedEtfId + ' · ' + basis + ' 기준');
+
+        if (!item || !liveData) {
+          updateSimulator();
+          return;
+        }
+
+        var vix = liveData.vix || {};
+        var fg = liveData.fear_and_greed || {};
+
+        document.getElementById('live-signal-heading').textContent = item.name + ' 상세 시그널';
+        document.getElementById('live-etf-desc').textContent = item.description_ko || '';
+        document.getElementById('live-ticker-label').textContent = basis;
+        document.getElementById('live-rsi-ticker-label').textContent = basis;
+        document.getElementById('live-ma-title').textContent = basis + ' 이동평균선 괴리율 상세';
 
         var badge = document.getElementById('live-signal-badge');
-        badge.className = UI.getSignalBadgeClass(data.signal_level);
-        badge.textContent = (data.signal_label_ko || '관망') + ' (' + data.met_count + '/4 충족)';
+        badge.className = UI.getSignalBadgeClass(item.signal_level);
+        badge.textContent = (item.signal_label_ko || '관망') + ' (' + item.met_count + '/4 충족)';
 
-        document.getElementById('live-signal-updated').textContent =
-          '업데이트: ' + (data.updated_at_kst || data.updated_at || '-');
-
-        document.getElementById('live-qqq-date').textContent = qqq.date || '-';
-        document.getElementById('live-qqq-price').textContent = qqq.price != null ? UI.formatUSD(qqq.price, 2) : '-';
-        var qqqChgEl = document.getElementById('live-qqq-chg');
-        if (qqq.change_pct != null) {
-          qqqChgEl.textContent = '전일 대비 ' + UI.formatPercent(qqq.change_pct, 2, true);
-          qqqChgEl.className = 'kpi-sub ' + (qqq.change_pct >= 0 ? 'text-up' : 'text-down');
+        document.getElementById('live-price-date').textContent = item.date || '-';
+        document.getElementById('live-etf-price').textContent = item.price != null ? UI.formatUSD(item.price, 2) : '-';
+        var chgEl = document.getElementById('live-etf-chg');
+        if (item.change_pct != null) {
+          chgEl.textContent = '전일 대비 ' + UI.formatPercent(item.change_pct, 2, true);
+          chgEl.className = 'kpi-sub ' + (item.change_pct >= 0 ? 'text-up' : 'text-down');
         }
 
         document.getElementById('live-vix-val').textContent = vix.value != null ? Number(vix.value).toFixed(2) : '-';
@@ -334,10 +465,10 @@
         document.getElementById('live-fg-rating').textContent =
           (fg.rating_ko || fg.rating || '조회 불가') + (fg.source_status === 'cached' ? ' (캐시)' : '');
 
-        document.getElementById('live-rsi-val').textContent = qqq.rsi14 != null ? Number(qqq.rsi14).toFixed(2) : '-';
+        document.getElementById('live-rsi-val').textContent = item.rsi14 != null ? Number(item.rsi14).toFixed(2) : '-';
 
         var grid = document.getElementById('live-conditions-grid');
-        grid.innerHTML = (data.conditions || []).map(function (c, idx) {
+        grid.innerHTML = (item.conditions || []).map(function (c, idx) {
           return (
             '<div class="condition-card ' + (c.met ? 'met' : '') + '">' +
               '<div class="condition-head">' +
@@ -351,33 +482,42 @@
         }).join('');
 
         document.getElementById('live-ma-pills').innerHTML =
-          renderMaPill('60일선', qqq.price, qqq.sma60) +
-          renderMaPill('120일선', qqq.price, qqq.sma120) +
-          renderMaPill('200일선', qqq.price, qqq.sma200);
+          renderMaPill('60일선', item.price, item.sma60) +
+          renderMaPill('120일선', item.price, item.sma120) +
+          renderMaPill('200일선', item.price, item.sma200);
 
         Charts.renderFearGreedGauge(document.getElementById('live-fg-gauge'), fg.score);
 
         applyLiveToSimulator();
       }
 
+      function selectEtf(id) {
+        if (id !== 'QLD' && id !== 'SCHD' && id !== 'SCHG') return;
+        selectedEtfId = id;
+        renderCompareCards();
+        renderSelectedDetail();
+      }
+
       function applyLiveToSimulator() {
-        if (!liveData) return;
-        var qqq = liveData.qqq || {};
+        var item = getSelectedItem();
+        if (!item || !liveData) return;
         var vix = liveData.vix || {};
         var fg = liveData.fear_and_greed || {};
-        if (qqq.price != null) simQqq.value = qqq.price;
-        if (qqq.sma60 != null) simSma60.value = qqq.sma60;
-        if (qqq.sma120 != null) simSma120.value = qqq.sma120;
-        if (qqq.sma200 != null) simSma200.value = qqq.sma200;
+        if (item.price != null) simPrice.value = item.price;
+        if (item.sma60 != null) simSma60.value = item.sma60;
+        if (item.sma120 != null) simSma120.value = item.sma120;
+        if (item.sma200 != null) simSma200.value = item.sma200;
         if (vix.value != null) simVix.value = vix.value;
         if (fg.score != null) simFg.value = fg.score;
-        if (qqq.rsi14 != null) simRsi.value = qqq.rsi14;
+        if (item.rsi14 != null) simRsi.value = item.rsi14;
         updateSimulator();
       }
 
       function updateSimulator() {
-        var res = Calc.evaluateQldSignal({
-          qqqPrice: Number(simQqq.value) || 0,
+        var basis = getCurrentBasisTicker();
+        var res = Calc.evaluateEtfSignal({
+          basisTicker: basis,
+          price: Number(simPrice.value) || 0,
           sma60: simSma60.value === '' ? null : Number(simSma60.value),
           sma120: simSma120.value === '' ? null : Number(simSma120.value),
           sma200: simSma200.value === '' ? null : Number(simSma200.value),
@@ -387,7 +527,7 @@
         });
 
         var hero = document.getElementById('sim-result-hero');
-        hero.className = 'result-hero ' + (res.signal === 'BUY' ? 'success' : res.met_count === 1 ? 'warning' : '');
+        hero.className = 'result-hero ' + (res.signal ? 'success' : res.met_count === 1 ? 'warning' : '');
 
         var badge = document.getElementById('sim-badge');
         badge.className = UI.getSignalBadgeClass(res.signal_level);
@@ -395,9 +535,9 @@
 
         document.getElementById('sim-met-count').textContent = res.met_count + ' / 4 충족';
         document.getElementById('sim-summary-text').textContent =
-          res.signal === 'BUY'
-            ? '2개 이상의 과매도·공포 조건이 충족되어 QLD/QQQ 분할 추가매수 시그널 구간입니다.'
-            : '충족 조건이 2개 미만이므로 무리한 추격 매수보다 관망 또는 정기 적립 유지 구간입니다.';
+          res.signal
+            ? selectedEtfId + ' 기준 2개 이상의 과매도·공포 조건이 충족되어 분할 추가매수 시그널 구간입니다.'
+            : selectedEtfId + ' 충족 조건이 2개 미만이므로 무리한 추격 매수보다 관망 또는 정기 적립 유지 구간입니다.';
 
         document.getElementById('sim-cond-list').innerHTML = res.conditions.map(function (c) {
           return (
@@ -409,35 +549,60 @@
         }).join('');
       }
 
+      document.querySelectorAll('[data-etf-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          selectEtf(btn.getAttribute('data-etf-tab'));
+        });
+      });
+
       document.getElementById('sim-load-live').addEventListener('click', applyLiveToSimulator);
 
       document.querySelectorAll('[data-sim-preset]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var p = btn.getAttribute('data-sim-preset');
+          var item = getSelectedItem();
+          var refPrice = item && item.price ? item.price : (selectedEtfId === 'QLD' ? 670 : 34);
           if (p === 'crash') {
-            simQqq.value = 590; simSma60.value = 665; simSma120.value = 680; simSma200.value = 655;
+            simPrice.value = (refPrice * 0.88).toFixed(2);
+            simSma60.value = (refPrice * 0.98).toFixed(2);
+            simSma120.value = (refPrice * 1.00).toFixed(2);
+            simSma200.value = (refPrice * 0.96).toFixed(2);
             simVix.value = 28.4; simFg.value = 22; simRsi.value = 31.5;
           } else if (p === 'pullback') {
-            simQqq.value = 660; simSma60.value = 680; simSma120.value = 670; simSma200.value = 640;
+            simPrice.value = (refPrice * 0.97).toFixed(2);
+            simSma60.value = (refPrice * 1.01).toFixed(2);
+            simSma120.value = (refPrice * 0.99).toFixed(2);
+            simSma200.value = (refPrice * 0.94).toFixed(2);
             simVix.value = 21.2; simFg.value = 48; simRsi.value = 43.0;
           } else {
-            simQqq.value = 710; simSma60.value = 685; simSma120.value = 670; simSma200.value = 650;
+            simPrice.value = (refPrice * 1.05).toFixed(2);
+            simSma60.value = (refPrice * 1.00).toFixed(2);
+            simSma120.value = (refPrice * 0.97).toFixed(2);
+            simSma200.value = (refPrice * 0.93).toFixed(2);
             simVix.value = 13.5; simFg.value = 68; simRsi.value = 62.0;
           }
           updateSimulator();
         });
       });
 
-      [simQqq, simSma60, simSma120, simSma200, simVix, simFg, simRsi].forEach(function (el) {
+      [simPrice, simSma60, simSma120, simSma200, simVix, simFg, simRsi].forEach(function (el) {
         el.addEventListener('input', updateSimulator);
       });
 
+      selectedEtfId = getInitialEtfFromUrl();
+
       UI.loadSignalData()
-        .then(renderLiveBoard)
+        .then(function (data) {
+          liveData = data;
+          document.getElementById('live-signal-updated').textContent =
+            '업데이트: ' + (data.updated_at_kst || data.updated_at || '-');
+          renderCompareCards();
+          renderSelectedDetail();
+        })
         .catch(function () {
-          var badge = document.getElementById('live-signal-badge');
-          badge.className = 'badge badge-watch';
-          badge.textContent = '시그널 파일 로드 실패';
+          var sumBadge = document.getElementById('summary-signal-badge');
+          sumBadge.className = 'badge badge-watch';
+          sumBadge.textContent = '시그널 파일 로드 실패';
           document.getElementById('live-signal-updated').textContent =
             'HTTP 서버 환경에서 data/signal.json을 자동으로 불러옵니다. 아래 수동 시뮬레이터는 바로 사용 가능합니다.';
           updateSimulator();

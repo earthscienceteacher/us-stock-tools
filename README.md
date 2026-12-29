@@ -37,7 +37,7 @@ python3 -m http.server 8000
 
 1. GitHub 저장소 생성 후 `main` 브랜치에 푸시합니다.
 2. GitHub 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정합니다.
-3. 커스텀 도메인 또는 GitHub Pages URL 확정 후 `robots.txt`와 `sitemap.xml`의 `https://example.com`을 실제 도메인으로 교체합니다.
+3. 기본 GitHub Pages URL(`https://earthscienceteacher.github.io/us-stock-tools/`)이 `robots.txt`, `sitemap.xml`, 각 HTML `canonical`/`og:url`에 반영되어 있으며, 커스텀 도메인 연결 시 해당 URL을 교체합니다.
 4. Google AdSense 가입 후:
    - `ads.txt`의 `pub-0000000000000000`을 본인 게시자 ID로 교체합니다.
    - 각 HTML `<head>`에 AdSense 스크립트를 추가하고, `<!-- ADSENSE_SLOT -->` 위치에 반응형 `<ins class="adsbygoogle">` 코드를 삽입합니다.

@@ -545,9 +545,14 @@ class TestStaticSiteEndToEnd(unittest.TestCase):
             for idx, script in enumerate(parser.inline_scripts):
                 check_js_syntax(script, f"{page}#script-{idx}")
 
-            # Tool pages must include ADSENSE_SLOT marker
+            # Tool pages must include ADSENSE_SLOT marker and affiliate slot container
             if page in TOOL_PAGES:
                 self.assertIn("ADSENSE_SLOT", html, f"Missing ADSENSE_SLOT on {page}")
+                self.assertIn(
+                    'data-affiliate-slot="inline"',
+                    html,
+                    f"Missing data-affiliate-slot on {page}",
+                )
 
         # Verify tax.html has rich guide & FAQ content (>= 400 chars)
         _, tax_html = self.fetch("tax.html")
@@ -558,7 +563,13 @@ class TestStaticSiteEndToEnd(unittest.TestCase):
         self.assertGreaterEqual(len(plain_text), 400, "tax.html guide/FAQ content too short")
 
     def test_seo_and_data_endpoints(self) -> None:
-        for file_name in ("robots.txt", "sitemap.xml", "ads.txt", "data/signal.json"):
+        for file_name in (
+            "robots.txt",
+            "sitemap.xml",
+            "ads.txt",
+            "data/signal.json",
+            "data/affiliates.json",
+        ):
             st, body = self.fetch(file_name)
             self.assertEqual(st, 200, f"{file_name} did not return 200")
             self.assertTrue(len(body.strip()) > 0)
@@ -567,6 +578,96 @@ class TestStaticSiteEndToEnd(unittest.TestCase):
         sig = json.loads(sig_raw)
         self.assertIn("qqq", sig)
         self.assertIn("conditions", sig)
+
+    def test_affiliates_schema_and_js_renderer(self) -> None:
+        _, raw = self.fetch("data/affiliates.json")
+        cfg = json.loads(raw)
+
+        self.assertIsInstance(cfg.get("enabled"), bool)
+        self.assertFalse(cfg["enabled"], "Default affiliates.json should start disabled")
+        self.assertIn("쿠팡 파트너스", cfg.get("disclosure", ""))
+
+        banner = cfg.get("dynamicBanner")
+        self.assertIsInstance(banner, dict)
+        for key in ("enabled", "iframeSrc", "width", "height", "title"):
+            self.assertIn(key, banner, f"Missing dynamicBanner.{key}")
+        self.assertIsInstance(banner["enabled"], bool)
+        self.assertIsInstance(banner["height"], (int, float))
+
+        cards = cfg.get("cards")
+        self.assertIsInstance(cards, list)
+        self.assertEqual(len(cards), 3, "Expected 3 affiliate card templates")
+        for card in cards:
+            for key in ("tag", "title", "desc", "url", "cta"):
+                self.assertIn(key, card, f"Missing card.{key}")
+                self.assertIsInstance(card[key], str)
+
+        # Verify assets/common.js URL allowlist and renderer behavior
+        js_code = """
+        var window = { location: { pathname: '/us-stock-tools/' } };
+        var document = {
+          readyState: 'complete',
+          getElementById: function () { return null; },
+          querySelectorAll: function () { return []; },
+          addEventListener: function () {}
+        };
+        """ + (ROOT_DIR / "assets" / "common.js").read_text(encoding="utf-8") + """
+        var UI = window.USStockUI;
+        var out = {
+          allowAds: UI.isAllowedAffiliateIframeUrl('https://ads-partners.coupang.com/widgets.html?id=123'),
+          allowCoupa: UI.isAllowedAffiliateIframeUrl('https://coupa.ng/abc123'),
+          rejectHttp: UI.isAllowedAffiliateIframeUrl('http://ads-partners.coupang.com/widgets.html'),
+          rejectEvil: UI.isAllowedAffiliateIframeUrl('https://evil.example.com/banner'),
+          rejectJs: UI.isAllowedAffiliateIframeUrl('javascript:alert(1)'),
+          disabledHtml: UI.buildAffiliateHtml({ enabled: false, disclosure: 'test', cards: [{ title: 'A', url: 'https://coupa.ng/x' }] }),
+          emptyEnabledHtml: UI.buildAffiliateHtml({ enabled: true, disclosure: 'test', dynamicBanner: { enabled: true, iframeSrc: '' }, cards: [{ title: 'A', url: '' }] }),
+          activeHtml: UI.buildAffiliateHtml({
+            enabled: true,
+            disclosure: '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.',
+            dynamicBanner: { enabled: true, iframeSrc: 'https://ads-partners.coupang.com/widgets.html?id=99', width: '100%', height: 140, title: '추천 상품' },
+            cards: [{ tag: '도서', title: '미국 ETF 입문', desc: '설명', url: 'https://coupa.ng/sample', cta: '보러가기' }]
+          })
+        };
+        console.log(JSON.stringify(out));
+        """
+        res = json.loads(run_js_snippet(js_code))
+        self.assertTrue(res["allowAds"])
+        self.assertTrue(res["allowCoupa"])
+        self.assertFalse(res["rejectHttp"])
+        self.assertFalse(res["rejectEvil"])
+        self.assertFalse(res["rejectJs"])
+        self.assertEqual(res["disabledHtml"], "")
+        self.assertEqual(res["emptyEnabledHtml"], "")
+        self.assertIn("https://ads-partners.coupang.com/widgets.html?id=99", res["activeHtml"])
+        self.assertIn("https://coupa.ng/sample", res["activeHtml"])
+        self.assertIn("쿠팡 파트너스", res["activeHtml"])
+        self.assertIn('rel="noopener noreferrer sponsored"', res["activeHtml"])
+
+    def test_krx_domestic_etf_comparison_section(self) -> None:
+        _, html = self.fetch("qld-signal.html")
+        self.assertIn('id="krx-etf-section"', html)
+        self.assertIn("한국판 QLD·SCHD·SCHG", html)
+        for token in (
+            "TIGER 미국나스닥100레버리지(합성)",
+            "418660",
+            "KODEX 미국나스닥100레버리지(합성 H)",
+            "409820",
+            "KODEX 미국배당다우존스",
+            "489250",
+            "TIGER 미국배당다우존스",
+            "458730",
+            "SOL 미국배당다우존스",
+            "446720",
+            "ACE 미국배당다우존스",
+            "402970",
+            "KIWOOM 미국성장다우존스",
+            "0174R0",
+            "ACE 미국대형성장주액티브",
+            "0127P0",
+            "ISA 가능",
+            "연금저축",
+        ):
+            self.assertIn(token, html, f"Missing KRX ETF token '{token}' in qld-signal.html")
 
 
 if __name__ == "__main__":

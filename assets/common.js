@@ -202,6 +202,195 @@
     });
   }
 
+  var ALLOWED_AFFILIATE_IFRAME_HOSTS = [
+    'ads-partners.coupang.com',
+    'coupa.ng',
+    'link.coupang.com',
+    'partners.coupang.com'
+  ];
+
+  var DEFAULT_AFFILIATE_DISCLOSURE =
+    '이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.';
+
+  function parseHttpsUrl(rawUrl) {
+    if (typeof rawUrl !== 'string') return null;
+    var trimmed = rawUrl.trim();
+    if (!trimmed) return null;
+    if (typeof URL === 'function') {
+      try {
+        var parsed = new URL(trimmed);
+        if (parsed.protocol !== 'https:' || parsed.username || parsed.password) return null;
+        return { protocol: parsed.protocol, hostname: (parsed.hostname || '').toLowerCase() };
+      } catch (e) {
+        return null;
+      }
+    }
+    var match = trimmed.match(/^https:\/\/([a-zA-Z0-9.-]+)(?::\d+)?(?:\/|\?|#|$)/);
+    if (!match) return null;
+    return { protocol: 'https:', hostname: match[1].toLowerCase() };
+  }
+
+  function isAllowedAffiliateIframeUrl(rawUrl) {
+    var parsed = parseHttpsUrl(rawUrl);
+    if (!parsed) return false;
+    var host = (parsed.hostname || '').toLowerCase();
+    return ALLOWED_AFFILIATE_IFRAME_HOSTS.indexOf(host) !== -1;
+  }
+
+  function isValidAffiliateLinkUrl(rawUrl) {
+    var parsed = parseHttpsUrl(rawUrl);
+    if (!parsed) return false;
+    var host = (parsed.hostname || '').toLowerCase();
+    return (
+      ALLOWED_AFFILIATE_IFRAME_HOSTS.indexOf(host) !== -1 ||
+      host === 'coupang.com' ||
+      host === 'www.coupang.com' ||
+      /\.coupang\.com$/.test(host)
+    );
+  }
+
+  function sanitizeDimension(val, fallback) {
+    if (typeof val === 'number' && Number.isFinite(val) && val > 0) {
+      return String(Math.round(val));
+    }
+    if (typeof val === 'string') {
+      var clean = val.trim();
+      if (/^\d{1,4}(%|px)?$/.test(clean)) return clean;
+    }
+    return fallback;
+  }
+
+  function loadAffiliateData() {
+    var url = 'data/affiliates.json?v=' + Math.floor(Date.now() / 300000);
+    return fetch(url, { cache: 'no-cache' }).then(function (resp) {
+      if (!resp.ok) {
+        throw new Error('HTTP ' + resp.status);
+      }
+      return resp.json();
+    });
+  }
+
+  function hideAffiliateSlots(slots) {
+    slots.forEach(function (slot) {
+      slot.innerHTML = '';
+      slot.classList.add('hidden');
+      slot.setAttribute('aria-hidden', 'true');
+    });
+  }
+
+  function buildAffiliateHtml(config) {
+    if (!config || config.enabled !== true) return '';
+
+    var banner = config.dynamicBanner || {};
+    var hasValidBanner =
+      banner.enabled === true && isAllowedAffiliateIframeUrl(banner.iframeSrc);
+
+    var rawCards = Array.isArray(config.cards) ? config.cards : [];
+    var validCards = rawCards.filter(function (card) {
+      return (
+        card &&
+        typeof card.title === 'string' &&
+        card.title.trim() !== '' &&
+        isValidAffiliateLinkUrl(card.url)
+      );
+    });
+
+    if (!hasValidBanner && validCards.length === 0) {
+      return '';
+    }
+
+    var title = (config.sectionTitle || '서학개미 추천 투자 도서 · 아이템').trim();
+    var subtitle = (config.sectionSubtitle || '').trim();
+    var disclosure = (config.disclosure || DEFAULT_AFFILIATE_DISCLOSURE).trim();
+
+    var bannerHtml = '';
+    if (hasValidBanner) {
+      var iframeW = sanitizeDimension(banner.width, '100%');
+      var iframeH = sanitizeDimension(banner.height, '140');
+      var iframeTitle = (banner.title || '추천 상품').trim();
+      bannerHtml =
+        '<div class="affiliate-banner-wrap">' +
+          '<iframe' +
+            ' class="affiliate-iframe"' +
+            ' src="' + escapeHtml(banner.iframeSrc.trim()) + '"' +
+            ' width="' + escapeHtml(iframeW) + '"' +
+            ' height="' + escapeHtml(iframeH) + '"' +
+            ' title="' + escapeHtml(iframeTitle) + '"' +
+            ' frameborder="0"' +
+            ' scrolling="no"' +
+            ' loading="lazy"' +
+            ' referrerpolicy="unsafe-url"' +
+            ' sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox">' +
+          '</iframe>' +
+        '</div>';
+    }
+
+    var cardsHtml = '';
+    if (validCards.length > 0) {
+      cardsHtml =
+        '<div class="affiliate-card-grid">' +
+          validCards.map(function (card) {
+            var ctaText = (card.cta || '자세히 보기').trim();
+            return (
+              '<a class="affiliate-card" href="' + escapeHtml(card.url.trim()) + '" target="_blank" rel="noopener noreferrer sponsored">' +
+                '<div>' +
+                  (card.tag ? '<span class="affiliate-tag">' + escapeHtml(card.tag) + '</span>' : '') +
+                  '<h3 class="affiliate-card-title">' + escapeHtml(card.title) + '</h3>' +
+                  (card.desc ? '<p class="affiliate-card-desc">' + escapeHtml(card.desc) + '</p>' : '') +
+                '</div>' +
+                '<span class="affiliate-cta">' + escapeHtml(ctaText) + ' →</span>' +
+              '</a>'
+            );
+          }).join('') +
+        '</div>';
+    }
+
+    return (
+      '<aside class="affiliate-box" aria-label="제휴 추천 상품">' +
+        '<div class="affiliate-head">' +
+          '<div>' +
+            '<span class="affiliate-badge">PARTNERS · 추천 리소스</span>' +
+            '<h2 class="affiliate-title">' + escapeHtml(title) + '</h2>' +
+            (subtitle ? '<p class="affiliate-subtitle">' + escapeHtml(subtitle) + '</p>' : '') +
+          '</div>' +
+        '</div>' +
+        bannerHtml +
+        cardsHtml +
+        '<p class="affiliate-disclosure">' + escapeHtml(disclosure) + '</p>' +
+      '</aside>'
+    );
+  }
+
+  function renderAffiliateSlots(configOverride) {
+    var nodes = document.querySelectorAll('[data-affiliate-slot]');
+    if (!nodes || nodes.length === 0) return;
+    var slots = Array.prototype.slice.call(nodes);
+
+    function applyConfig(cfg) {
+      var html = buildAffiliateHtml(cfg);
+      if (!html) {
+        hideAffiliateSlots(slots);
+        return;
+      }
+      slots.forEach(function (slot) {
+        slot.innerHTML = html;
+        slot.classList.remove('hidden');
+        slot.removeAttribute('aria-hidden');
+      });
+    }
+
+    if (configOverride) {
+      applyConfig(configOverride);
+      return;
+    }
+
+    loadAffiliateData()
+      .then(applyConfig)
+      .catch(function () {
+        hideAffiliateSlots(slots);
+      });
+  }
+
   function getSignalBadgeClass(level) {
     if (level === 'strong_buy') return 'badge badge-strong-buy';
     if (level === 'buy') return 'badge badge-buy';
@@ -212,6 +401,7 @@
   function initCommon() {
     renderHeader();
     renderFooter();
+    renderAffiliateSlots();
   }
 
   if (document.readyState === 'loading') {
@@ -229,6 +419,11 @@
     formatPercent: formatPercent,
     escapeHtml: escapeHtml,
     loadSignalData: loadSignalData,
+    loadAffiliateData: loadAffiliateData,
+    isAllowedAffiliateIframeUrl: isAllowedAffiliateIframeUrl,
+    isValidAffiliateLinkUrl: isValidAffiliateLinkUrl,
+    buildAffiliateHtml: buildAffiliateHtml,
+    renderAffiliateSlots: renderAffiliateSlots,
     getSignalBadgeClass: getSignalBadgeClass
   };
 })(window, document);

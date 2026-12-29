@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>해외주식 양도소득세 계산기 (250만 원 공제 · 22% · 절세 손익통산) | 서학툴즈</title>
+  <meta name="description" content="미국주식·해외주식 양도소득세 22%(양도세 20% + 지방소득세 2%)와 연 250만 원 기본공제, 타 종목 손익통산, 세금 0원을 위한 연내 손실 실현 규모를 실시간 계산해 보세요.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="해외주식 양도소득세 계산기 &amp; 절세 손익통산 시뮬레이터 | 서학툴즈">
+  <meta property="og:description" content="원화 또는 달러+환율로 미국주식 양도소득세 22%를 즉시 계산하고, 연내 손실 실현 절세 규모를 확인하세요.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "해외주식 양도소득세 계산기",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "description": "연간 양도차익, 타 종목 양도차손 손익통산, 기본공제 250만 원, 세율 22%(양도소득세 20% + 지방소득세 2%) 및 절세 손실 실현 규모를 자동 계산하는 무료 계산기"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "해외주식 양도소득세 신고 및 납부 기간은 언제인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "직전 연도 1월 1일부터 12월 31일까지 결제 완료된 해외주식 매도 손익을 합산하여 다음 해 5월 1일부터 5월 31일까지 홈택스 또는 증권사 대행 서비스를 통해 확정신고 및 납부해야 합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "해외주식 손익통산은 어떻게 적용되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "같은 과세연도(1월 1일~12월 31일 결제 기준) 내에 실현된 여러 해외주식·ETF의 이익과 손실을 모두 합산(상계)한 뒤, 순이익에서 연간 기본공제 250만 원을 차감하고 남은 금액에 22% 세율을 적용합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "연간 순양도차익이 250만 원 이하라면 신고하지 않아도 되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "납부할 세액이 0원이므로 무신고 가산세는 발생하지 않지만, 손실이 발생했거나 증권사 계좌가 여러 개인 경우 추후 소명이나 정확한 기록 관리를 위해 5월에 신고해 두는 것이 안전합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "미국주식 매도 시 체결일과 결제일 중 어느 날짜가 연도 기준인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "한국 세법상 해외주식 양도시기는 매매 체결일이 아니라 대금 결제일(미국주식 T+1 영업일) 기준입니다. 연말 손실 실현 절세 매도를 할 때는 미국 증시 휴장일과 결제일을 고려해 최소 연말 2~3영업일 전에 매도해야 당해 연도 손익에 반영됩니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30">
+        <span>서학툴즈</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="tax.html" class="active" aria-current="page">양도세 계산기</a>
+        <a href="average.html">물타기 계산기</a>
+        <a href="dividend.html">배당·복리 계산기</a>
+        <a href="qld-signal.html">QLD 시그널</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a>
+        <span>/</span>
+        <span>해외주식 양도소득세 계산기</span>
+      </nav>
+
+      <section class="page-hero">
+        <h1>해외주식 양도소득세 계산기</h1>
+        <p>
+          미국주식·해외 ETF 매도 수익에 대한 양도소득세(20%)와 지방소득세(2%)를 자동 계산합니다.
+          타 종목 양도차손 손익통산과 세금을 0원으로 만드는 연내 손실 실현 규모까지 즉시 확인하세요.
+        </p>
+      </section>
+
+      <div class="calc-layout">
+        <!-- 입력 카드 -->
+        <section class="card" aria-label="양도소득세 입력">
+          <div class="flex-between">
+            <h2 class="card-title">매매 손익 입력</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="tax-reset">기본값 복원</button>
+          </div>
+          <p class="card-subtitle">원화 직접 입력 또는 달러(USD) + 환율 입력 방식을 선택할 수 있습니다.</p>
+
+          <div class="tab-group" role="tablist" aria-label="통화 입력 방식">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tax-mode="krw">원화(KRW) 직접 입력</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tax-mode="usd">달러(USD) + 환율 입력</button>
+          </div>
+
+          <div class="preset-row">
+            <span class="preset-label">빠른 예시:</span>
+            <button type="button" class="preset-btn" data-tax-preset="5000000">수익 500만 원</button>
+            <button type="button" class="preset-btn" data-tax-preset="10000000">수익 1,000만 원</button>
+            <button type="button" class="preset-btn" data-tax-preset="30000000">수익 3,000만 원</button>
+            <button type="button" class="preset-btn" data-tax-preset="2500000">비과세 한도 250만 원</button>
+          </div>
+
+          <!-- KRW 입력 패널 -->
+          <div id="tax-panel-krw" class="form-grid">
+            <div class="field">
+              <label for="tax-gain-krw">
+                <span>연간 양도차익 (실현 이익)</span>
+                <span class="field-hint" id="hint-gain-krw">1,000만 원</span>
+              </label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="tax-gain-krw" min="0" step="100000" value="10000000">
+                <span class="input-suffix">원</span>
+              </div>
+              <span class="field-hint">1월 1일 ~ 12월 31일 결제 완료된 이익 종목의 매도 차익 합계</span>
+            </div>
+
+            <div class="field">
+              <label for="tax-loss-krw">
+                <span>타 종목 양도차손 (손익통산용 손실)</span>
+                <span class="field-hint" id="hint-loss-krw">200만 원</span>
+              </label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="tax-loss-krw" min="0" step="100000" value="2000000">
+                <span class="input-suffix">원</span>
+              </div>
+              <span class="field-hint">같은 해에 매도 확정된 다른 해외주식 손실액 (절대값 입력)</span>
+            </div>
+
+            <div class="field">
+              <label for="tax-fees-krw">
+                <span>추가 필요경비 (수수료·제비용, 선택)</span>
+                <span class="field-hint" id="hint-fees-krw">0원</span>
+              </label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="tax-fees-krw" min="0" step="10000" value="0">
+                <span class="input-suffix">원</span>
+              </div>
+              <span class="field-hint">양도차익에 수수료가 이미 차감되어 있다면 0원으로 두세요.</span>
+            </div>
+          </div>
+
+          <!-- USD 입력 패널 -->
+          <div id="tax-panel-usd" class="form-grid hidden">
+            <div class="field">
+              <label for="tax-gain-usd">연간 양도차익 (USD)</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" id="tax-gain-usd" min="0" step="100" value="8000">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tax-fx">적용 환율 (원 / 1달러)</label>
+              <div class="input-wrap has-suffix">
+                <input type="number" id="tax-fx" min="500" step="10" value="1400">
+                <span class="input-suffix">원</span>
+              </div>
+              <span class="field-hint">실제 신고 시에는 결제일 기준 서울외국환중개 매매기준율이 적용됩니다.</span>
+            </div>
+
+            <div class="field">
+              <label for="tax-loss-usd">타 종목 양도차손 (USD)</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" id="tax-loss-usd" min="0" step="100" value="1500">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="tax-fees-usd">추가 필요경비 · 수수료 (USD, 선택)</label>
+              <div class="input-wrap has-prefix">
+                <span class="input-prefix">$</span>
+                <input type="number" id="tax-fees-usd" min="0" step="10" value="0">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 결과 카드 -->
+        <section class="card calc-result-sticky" aria-live="polite" aria-label="양도소득세 계산 결과">
+          <div class="result-hero" id="tax-result-hero">
+            <div class="result-hero-label">예상 총 납부 세액 (양도세 20% + 지방소득세 2%)</div>
+            <div class="result-hero-value num" id="res-total-tax">0원</div>
+            <div class="result-hero-sub" id="res-tax-sub">실효세율 0.00%</div>
+          </div>
+
+          <ul class="result-list">
+            <li class="result-row">
+              <span class="label">총 양도차익 (원화 환산)</span>
+              <span class="value num" id="res-gross-gain">0원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">타 종목 손익통산 · 필요경비 차감</span>
+              <span class="value num" id="res-deducted-loss">-0원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">손익통산 후 순양도차익</span>
+              <span class="value num" id="res-net-gain">0원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">연간 기본공제 (최대 250만 원)</span>
+              <span class="value num" id="res-basic-deduction">-2,500,000원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">과세표준</span>
+              <span class="value num" id="res-taxable-base">0원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">양도소득세 (20%)</span>
+              <span class="value num" id="res-income-tax">0원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">지방소득세 (2%)</span>
+              <span class="value num" id="res-local-tax">0원</span>
+            </li>
+            <li class="result-row">
+              <span class="label">세후 순수익 (순양도차익 − 총 세액)</span>
+              <span class="value num text-up" id="res-net-after-tax">0원</span>
+            </li>
+          </ul>
+
+          <div class="callout callout-tip" id="tax-harvest-box">
+            <strong>절세 팁 · 연내 손실 실현(Tax-Loss Harvesting) 안내</strong>
+            <span id="res-harvest-text">계산 중...</span>
+          </div>
+        </section>
+      </div>
+
+      <!-- ADSENSE_SLOT: 해외주식 양도세 계산기 하단 반응형 광고 슬롯 -->
+      <div class="ad-slot" aria-label="광고 영역">
+        <span class="ad-slot-label">Sponsored</span>
+        <span>AdSense 반응형 광고 슬롯 (tax.html)</span>
+      </div>
+
+      <!-- 상세 설명 가이드 & FAQ (400자 이상 충실한 SEO/AdSense 콘텐츠) -->
+      <article class="card content-section prose">
+        <h2>해외주식 양도소득세 핵심 정리: 신고 기간 · 손익통산 · 절세 전략</h2>
+        <p>
+          국내 거주자가 미국주식이나 미국 상장 ETF 등 해외주식을 매도해 얻은 매매 차익은 국내 상장주식(대주주 제외)과 달리
+          양도소득세 과세 대상입니다. 다만 1년 동안 실현한 순이익에서 <strong>연간 250만 원까지 기본공제</strong>를 받을 수 있으며,
+          250만 원을 초과하는 과세표준에 대해서만 <strong>총 22%(양도소득세 20% + 지방소득세 2%)</strong>의 단일 세율이 적용됩니다.
+          금융소득종합과세 대상인 배당소득과 달리 해외주식 양도소득세는 <strong>분류과세</strong> 항목이므로, 다른 근로·사업소득이 많아도
+          22% 고정 세율만 부담하며 건강보험료(지역가입자 제외 별도 기준) 합산 부담이 상대적으로 명확합니다.
+        </p>
+
+        <h3>1. 해외주식 양도소득세 신고 및 납부 기간 (매년 5월)</h3>
+        <p>
+          해외주식 양도소득세는 매도할 때마다 원천징수되지 않고, <strong>매년 1월 1일부터 12월 31일까지 결제 완료된 거래</strong>를
+          모두 합산해 <strong>다음 해 5월 1일 ~ 5월 31일</strong> 사이에 확정신고 및 납부해야 합니다. 대부분의 국내 증권사가 4월경 무료
+          양도세 신고 대행 서비스를 제공하며, 여러 증권사에 계좌가 분산되어 있다면 각 증권사의 양도소득세 계산 내역서를 모아
+          국세청 홈택스(손택스)에서 직접 합산 신고할 수도 있습니다. 기한 내 신고하지 않으면 무신고 가산세(일반 20%)와 납부지연 가산세가
+          부과되므로 5월 일정을 반드시 챙겨야 합니다.
+        </p>
+
+        <h3>2. 손익통산 원리와 연말 손실 실현(Tax-Loss Harvesting) 절세법</h3>
+        <p>
+          손익통산이란 같은 해에 실현된 A 종목의 양도차익과 B 종목의 양도차손을 합산해 순이익만 과세하는 제도입니다.
+          예를 들어 엔비디아(NVDA) 매도로 800만 원의 이익을 확정했지만, 다른 계좌에 550만 원의 평가손실이 나 있는 종목을
+          연말 전에 매도해 손실을 확정하면 순양도차익이 250만 원(= 800만 원 − 550만 원)으로 줄어듭니다. 여기서 기본공제 250만 원을
+          차감하면 과세표준이 0원이 되어 <strong>121만 원의 세금을 합법적으로 절약</strong>할 수 있습니다.
+          한국에는 미국과 같은 워시세일(Wash-sale, 30일 재매수 금지) 규정이 없기 때문에, 손실 종목을 매도해 손실을 확정한 뒤
+          장기 보유 의사가 있다면 즉시 재매수하는 전략을 활용하는 투자자도 많습니다. 단, 미국주식은 <strong>T+1 결제일 기준</strong>으로
+          연도가 귀속되므로 12월 마지막 거래일이 아닌 최소 2~3영업일 전에 매도를 완료해야 당해 연도 손익에 정상 반영됩니다.
+        </p>
+
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>해외주식 양도차익 계산 시 환율은 어느 시점 기준인가요?</summary>
+            <div class="faq-answer">
+              매수 대금과 매도 대금 모두 매매 체결일이 아닌 실제 <strong>결제일(미국주식 T+1 영업일)</strong>의 서울외국환중개 매매기준환율로 원화 환산합니다. 따라서 주가가 동일하더라도 매수 시점보다 매도 시점 환율이 올랐다면 환차익 역시 양도차익에 포함됩니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>증권사가 여러 곳인데 기본공제 250만 원은 계좌마다 적용되나요?</summary>
+            <div class="faq-answer">
+              아니요. 기본공제 250만 원은 증권사별이 아니라 <strong>투자자 1인당 연간 합산 기준 1회</strong>만 적용됩니다. 여러 증권사에서 해외주식을 매도했다면 모든 증권사의 이익과 손실을 하나로 합산해 신고해야 합니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>연간 순이익이 250만 원 이하라 세금이 0원일 때도 절세 팁이 있나요?</summary>
+            <div class="faq-answer">
+              장기 보유 중인 수익 종목이 있다면 매년 250만 원의 비과세 한도를 채우는 범위만큼 매도 후 재매수하여 <strong>취득 단가(평단가)를 높여두는 전략</strong>이 유효합니다. 이렇게 해두면 향후 크게 수익이 난 시점에 한꺼번에 매도할 때 과세표준을 줄일 수 있습니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>미국주식 배당금도 양도소득세에 합산되나요?</summary>
+            <div class="faq-answer">
+              아니요. 배당금은 양도소득이 아닌 배당소득으로 분류되며 미국 현지에서 15%가 원천징수됩니다. 연간 국내외 이자·배당소득 합계가 2,000만 원을 초과하는 경우에만 다음 해 5월 종합소득세 신고 대상이 됩니다.
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <section class="content-section" aria-label="관련 도구">
+        <div class="section-header">
+          <h2>함께 쓰면 좋은 미국주식 도구</h2>
+        </div>
+        <div class="related-tools">
+          <a class="related-link" href="average.html">
+            <strong>미국주식 물타기 · 평단가 계산기</strong>
+            <span>추가 매수 후 평단가와 목표가 역산</span>
+          </a>
+          <a class="related-link" href="dividend.html">
+            <strong>미국 ETF 배당금 · 복리 계산기</strong>
+            <span>배당세 15% 반영 DRIP 복리 비교</span>
+          </a>
+          <a class="related-link" href="qld-signal.html">
+            <strong>QLD / QQQ 추가매수 시그널 체커</strong>
+            <span>4대 공포·과매도 지표 자동 확인</span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-disclaimer"><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/calculators.js"></script>
+  <script src="assets/common.js"></script>
+  <script>
+    (function () {
+      var Calc = window.USStockCalc;
+      var UI = window.USStockUI;
+      var mode = 'krw';
+
+      var panelKrw = document.getElementById('tax-panel-krw');
+      var panelUsd = document.getElementById('tax-panel-usd');
+      var gainKrwEl = document.getElementById('tax-gain-krw');
+      var lossKrwEl = document.getElementById('tax-loss-krw');
+      var feesKrwEl = document.getElementById('tax-fees-krw');
+      var gainUsdEl = document.getElementById('tax-gain-usd');
+      var fxEl = document.getElementById('tax-fx');
+      var lossUsdEl = document.getElementById('tax-loss-usd');
+      var feesUsdEl = document.getElementById('tax-fees-usd');
+
+      function update() {
+        var params =
+          mode === 'krw'
+            ? {
+                mode: 'krw',
+                gainKrw: Number(gainKrwEl.value) || 0,
+                otherLossKrw: Number(lossKrwEl.value) || 0,
+                feesKrw: Number(feesKrwEl.value) || 0
+              }
+            : {
+                mode: 'usd',
+                gainUsd: Number(gainUsdEl.value) || 0,
+                exchangeRate: Number(fxEl.value) || 0,
+                lossUsd: Number(lossUsdEl.value) || 0,
+                feesUsd: Number(feesUsdEl.value) || 0
+              };
+
+        document.getElementById('hint-gain-krw').textContent = UI.formatKoreanCompactKRW(Number(gainKrwEl.value) || 0);
+        document.getElementById('hint-loss-krw').textContent = UI.formatKoreanCompactKRW(Number(lossKrwEl.value) || 0);
+        document.getElementById('hint-fees-krw').textContent = UI.formatKoreanCompactKRW(Number(feesKrwEl.value) || 0);
+
+        var r = Calc.calculateOverseasStockTax(params);
+
+        var hero = document.getElementById('tax-result-hero');
+        hero.className = 'result-hero ' + (r.isTaxFree ? 'success' : '');
+
+        document.getElementById('res-total-tax').textContent = UI.formatKRW(r.totalTax);
+        document.getElementById('res-tax-sub').textContent = r.isTaxFree
+          ? '기본공제 250만 원 이하로 납부할 양도소득세가 없습니다.'
+          : '순양도차익 대비 실효세율 ' + UI.formatPercent(r.effectiveTaxRate, 2) + ' (' + UI.formatKoreanCompactKRW(r.totalTax) + ')';
+
+        document.getElementById('res-gross-gain').textContent = UI.formatKRW(r.grossGainKrw);
+        document.getElementById('res-deducted-loss').textContent = '-' + UI.formatKRW(r.otherLossKrw + r.feesKrw);
+        document.getElementById('res-net-gain').textContent = UI.formatKRW(r.netGainKrw);
+        document.getElementById('res-basic-deduction').textContent = '-' + UI.formatKRW(r.appliedDeduction);
+        document.getElementById('res-taxable-base').textContent = UI.formatKRW(r.taxableBase);
+        document.getElementById('res-income-tax').textContent = UI.formatKRW(r.incomeTax);
+        document.getElementById('res-local-tax').textContent = UI.formatKRW(r.localTax);
+        document.getElementById('res-net-after-tax').textContent = UI.formatKRW(r.netAfterTax);
+
+        var harvestText = document.getElementById('res-harvest-text');
+        if (r.lossNeededForZeroTax > 0) {
+          var usdNote = '';
+          if (mode === 'usd' && r.exchangeRate > 0) {
+            usdNote = ' (약 ' + UI.formatUSD(r.lossNeededForZeroTax / r.exchangeRate, 0) + ')';
+          }
+          harvestText.textContent =
+            '현재 순양도차익 기준 세금을 0원으로 만들려면 연내 결제 기준으로 약 ' +
+            UI.formatKRW(r.lossNeededForZeroTax) + usdNote +
+            ' 이상의 평가손실 종목을 매도(손실 실현)하면 예상 세액 ' +
+            UI.formatKRW(r.taxSavedIfHarvested) + ' 전액을 절세할 수 있습니다.';
+        } else {
+          harvestText.textContent =
+            '현재 납부 세액이 0원입니다. 올해 비과세 기본공제 여유 한도가 ' +
+            UI.formatKRW(r.remainingDeductionRoom) +
+            ' 남아 있으므로, 수익 중인 보유 종목을 이 범위 안에서 매도 후 재매수하면 평단가를 높여 미래 세금을 줄일 수 있습니다.';
+        }
+      }
+
+      document.querySelectorAll('[data-tax-mode]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          mode = btn.getAttribute('data-tax-mode');
+          document.querySelectorAll('[data-tax-mode]').forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panelKrw.classList.toggle('hidden', mode !== 'krw');
+          panelUsd.classList.toggle('hidden', mode !== 'usd');
+          update();
+        });
+      });
+
+      document.querySelectorAll('[data-tax-preset]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var val = Number(btn.getAttribute('data-tax-preset')) || 0;
+          if (mode === 'krw') {
+            gainKrwEl.value = val;
+            lossKrwEl.value = 0;
+            feesKrwEl.value = 0;
+          } else {
+            var fx = Number(fxEl.value) || 1400;
+            gainUsdEl.value = Math.round(val / fx);
+            lossUsdEl.value = 0;
+            feesUsdEl.value = 0;
+          }
+          update();
+        });
+      });
+
+      document.getElementById('tax-reset').addEventListener('click', function () {
+        gainKrwEl.value = 10000000;
+        lossKrwEl.value = 2000000;
+        feesKrwEl.value = 0;
+        gainUsdEl.value = 8000;
+        fxEl.value = 1400;
+        lossUsdEl.value = 1500;
+        feesUsdEl.value = 0;
+        update();
+      });
+
+      [gainKrwEl, lossKrwEl, feesKrwEl, gainUsdEl, fxEl, lossUsdEl, feesUsdEl].forEach(function (el) {
+        el.addEventListener('input', update);
+      });
+
+      update();
+    })();
+  </script>
+</body>
+</html>

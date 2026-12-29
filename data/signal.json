@@ -1,0 +1,72 @@
+{
+  "updated_at": "2026-12-29T16:12:59Z",
+  "updated_at_kst": "2026-12-30 01:12 KST",
+  "qqq": {
+    "price": 677.02,
+    "previous_close": 678.67,
+    "change_pct": -0.24,
+    "date": "2026-12-29",
+    "sma60": 683.15,
+    "sma120": 699.23,
+    "sma200": 689.38,
+    "below_sma60": true,
+    "below_sma120": true,
+    "below_sma200": true,
+    "below_ma_count": 3,
+    "rsi14": 54.99,
+    "sample_days": 501
+  },
+  "vix": {
+    "value": 15.76,
+    "previous_close": 15.43,
+    "change_pct": 2.14,
+    "date": "2026-12-29"
+  },
+  "fear_and_greed": {
+    "score": 50.91,
+    "rating": "neutral",
+    "rating_ko": "중립",
+    "previous_close": 52.29,
+    "timestamp": "2026-12-29T16:08:34+00:00",
+    "source_status": "live"
+  },
+  "conditions": [
+    {
+      "id": "qqq_ma",
+      "title": "QQQ 이동평균선 하회",
+      "rule": "60/120/200일선 중 1개 이상 하회",
+      "current_value": "3/3 하회",
+      "met": true,
+      "detail": "60일/120일/200일 이동평균선 하회 (3/3개)"
+    },
+    {
+      "id": "vix",
+      "title": "VIX 공포지수 20 이상",
+      "rule": "VIX ≥ 20",
+      "current_value": "15.76",
+      "met": false,
+      "detail": "VIX 15.76 (안정 구간 < 20)"
+    },
+    {
+      "id": "fear_greed",
+      "title": "CNN 공포·탐욕 지수 Fear 구간",
+      "rule": "Fear & Greed ≤ 45",
+      "current_value": "50.9",
+      "met": false,
+      "detail": "점수 50.9 (45 초과)"
+    },
+    {
+      "id": "rsi14",
+      "title": "QQQ RSI(14) 40 이하",
+      "rule": "Wilder RSI(14) ≤ 40",
+      "current_value": "54.99",
+      "met": false,
+      "detail": "RSI(14) 54.99 (40 초과)"
+    }
+  ],
+  "met_count": 1,
+  "threshold": 2,
+  "signal": "HOLD",
+  "signal_level": "watch",
+  "signal_label_ko": "관망 · 주의 구간"
+}

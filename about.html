@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사이트 소개 · 데이터 출처 · 운영 방식 | 서학툴즈 (US Stock Tools)</title>
+  <meta name="description" content="서학툴즈(US Stock Tools)의 운영 목적, 정적 웹앱 구조, Yahoo Finance 및 CNN 공포·탐욕 지수 데이터 출처와 업데이트 주기를 안내합니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="사이트 소개 · 데이터 출처 | 서학툴즈">
+  <meta property="og:description" content="한국 서학개미를 위한 무료 미국주식·ETF 계산기와 일일 QLD 시그널의 운영 방식 및 데이터 출처 안내">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "서학툴즈 사이트 소개",
+    "inLanguage": "ko-KR",
+    "description": "한국 미국주식·ETF 투자자를 위한 무료 정적 계산기 및 시그널 웹앱 소개와 데이터 출처 안내"
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30">
+        <span>서학툴즈</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="index.html">홈</a>
+        <a href="tax.html">양도세 계산기</a>
+        <a href="average.html">물타기 계산기</a>
+        <a href="dividend.html">배당·복리 계산기</a>
+        <a href="qld-signal.html">QLD 시그널</a>
+        <a href="about.html" class="active" aria-current="page">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="현재 위치">
+        <a href="index.html">홈</a>
+        <span>/</span>
+        <span>사이트 소개</span>
+      </nav>
+
+      <section class="page-hero">
+        <h1>서학툴즈 (US Stock Tools) 소개</h1>
+        <p>
+          한국의 미국주식·ETF 투자자(서학개미)가 복잡한 엑셀이나 로그인 절차 없이
+          세금·평단가·배당 복리·시장 시그널을 투명하게 확인할 수 있도록 만든 무료 웹 도구입니다.
+        </p>
+      </section>
+
+      <article class="card prose">
+        <h2>1. 제작 취지 및 운영 방식</h2>
+        <p>
+          서학툴즈는 별도의 백엔드 서버나 사용자 데이터베이스 없이 동작하는 <strong>순수 정적 웹 애플리케이션(Static Web App)</strong>입니다.
+          계산기 페이지에 입력하는 수익 금액, 보유 수량, 배당률 등의 투자 정보는 전적으로 사용자의 브라우저 안에서만 연산되며,
+          어떠한 외부 서버에도 전송되거나 저장되지 않습니다.
+        </p>
+        <p>
+          또한 불필요한 외부 스크립트와 무거운 프레임워크를 배제하여 모바일 데이터 환경에서도 빠르게 로딩되며,
+          명확한 수식과 해설 가이드를 함께 제공해 초보 투자자부터 장기 적립식 투자자까지 누구나 직관적으로 숫자를 검증할 수 있도록 설계했습니다.
+        </p>
+
+        <h2>2. 제공 도구 및 계산 기준</h2>
+        <ul>
+          <li><strong>해외주식 양도소득세 계산기:</strong> 대한민국 세법상 해외주식 양도소득세 기본공제 연 250만 원, 양도소득세 20% + 지방소득세 2%(총 22%), 타 종목 양도차손 손익통산 및 연내 손실 실현 절세 규모를 계산합니다.</li>
+          <li><strong>미국주식 물타기 · 평단가 계산기:</strong> 추가 매수 수량 또는 추가 투자금에 따른 가중평균 단가와 본전 회복 필요 상승률(%)을 산출하며, 목표 평단가를 맞추기 위한 역산 공식을 제공합니다.</li>
+          <li><strong>미국 ETF 배당금 · 복리 계산기:</strong> 한·미 조세조약 기준 배당 원천징수세율 15%(조정 가능)를 반영하여 월 단위 복리로 배당 재투자(DRIP) ON/OFF 시나리오를 비교합니다.</li>
+          <li><strong>QLD / QQQ 추가매수 시그널 체커:</strong> QQQ 60/120/200일 단순이동평균선(SMA), Wilder RSI(14), VIX, CNN 공포·탐욕 지수 4가지 조건을 매일 자동 집계하고 수동 시뮬레이션 기능을 제공합니다.</li>
+        </ul>
+
+        <h2>3. 데이터 출처 및 자동 업데이트 주기</h2>
+        <ul>
+          <li><strong>QQQ 일봉 주가 · 이동평균선 · RSI(14) 및 VIX 지수:</strong> Yahoo Finance 공개 차트 데이터(최근 2년 일봉 기준)를 수집하여 단순이동평균선(60/120/200일)과 Wilder 방식 RSI(14)를 직접 산출합니다.</li>
+          <li><strong>공포·탐욕 지수(Fear &amp; Greed Index):</strong> CNN Business 공개 Fear &amp; Greed 데이터 피드를 참조합니다. 외부 API 일시 오류 시 직전 정상 수집 값을 보존하여 서비스 중단을 방지합니다.</li>
+          <li><strong>갱신 일정:</strong> 미국 정규장 마감 이후인 매주 화요일~토요일 오전 7:00(한국시간, KST)에 GitHub Actions 자동화 파이프라인을 통해 <code>data/signal.json</code>을 업데이트합니다.</li>
+        </ul>
+
+        <h2>4. 유의사항 및 문의</h2>
+        <p>
+          본 사이트의 모든 계산 결과와 시그널 정보는 투자 참고 및 학습 목적으로 제공됩니다.
+          실제 세금 신고 시에는 거래 증권사의 결제일 기준 매매손익 내역서 및 국세청 홈택스 안내를 기준으로 확인해 주시기 바라며,
+          자세한 면책 사항은 <a href="terms.html">이용약관 및 투자 면책 조항</a>과 <a href="privacy.html">개인정보처리방침</a>을 참고해 주세요.
+        </p>
+        <p>
+          계산식 오류 제보나 기능 개선 제안은 운영 저장소의 이슈 트래커 또는 운영자 이메일(배포 시 사이트 운영자 연락처 기입)을 통해 언제든 전달해 주실 수 있습니다.
+        </p>
+      </article>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p class="footer-disclaimer"><a href="about.html">소개</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+</body>
+</html>

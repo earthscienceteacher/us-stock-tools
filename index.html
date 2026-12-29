@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>서학툴즈 (US Stock Tools) | 무료 미국주식·ETF 계산기 &amp; QLD 시그널</title>
+  <meta name="description" content="한국 서학개미를 위한 무료 미국주식·ETF 계산기 모음. 해외주식 양도소득세 22% 계산기, 물타기·평단가 역산 계산기, 미국 배당 ETF 복리·DRIP 계산기, 매일 자동 갱신되는 QLD·QQQ 추가매수 시그널 체커를 한곳에서 이용해 보세요.">
+  <meta name="keywords" content="미국주식 계산기, 해외주식 양도소득세 계산기, 물타기 계산기, 평단가 계산기, 미국 ETF 배당금 계산기, SCHD 복리 계산기, QLD 추가매수 시그널, 서학개미">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:site_name" content="서학툴즈 (US Stock Tools)">
+  <meta property="og:title" content="서학툴즈 | 한국 서학개미용 무료 미국주식·ETF 계산기 &amp; QLD 시그널">
+  <meta property="og:description" content="해외주식 양도세, 물타기 평단가 역산, 미국 ETF 배당 복리 시뮬레이터, 매일 업데이트되는 QQQ·QLD 추가매수 시그널까지 100% 무료로 제공합니다.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="서학툴즈 | 무료 미국주식·ETF 계산기 &amp; QLD 시그널">
+  <meta name="twitter:description" content="양도소득세, 물타기 평단가, ETF 배당 복리, QLD 추가매수 시그널을 브라우저에서 즉시 계산하세요.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "서학툴즈 (US Stock Tools)",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "isAccessibleForFree": true,
+    "description": "한국 미국주식·ETF 투자자를 위한 해외주식 양도소득세 계산기, 물타기 평단가 계산기, 배당 복리 계산기, QLD/QQQ 추가매수 시그널 체커",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "서학툴즈의 모든 미국주식 계산기는 무료인가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "네, 회원가입이나 결제 없이 모든 계산기와 일일 QLD/QQQ 시그널 도구를 무료로 이용할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "입력한 보유 수량이나 수익 금액이 서버에 저장되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "아니요. 모든 계산은 사용자의 웹 브라우저 내에서 즉시 처리되는 정적 웹앱 구조로, 입력한 개인 투자 내역은 외부 서버로 전송되거나 저장되지 않습니다."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header" class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-mark" src="assets/favicon.svg" alt="" width="30" height="30">
+        <span>서학툴즈</span>
+        <span class="brand-sub">US Stock Tools</span>
+      </a>
+      <nav class="nav-links" aria-label="주요 메뉴">
+        <a href="index.html" class="active" aria-current="page">홈</a>
+        <a href="tax.html">양도세 계산기</a>
+        <a href="average.html">물타기 계산기</a>
+        <a href="dividend.html">배당·복리 계산기</a>
+        <a href="qld-signal.html">QLD 시그널</a>
+        <a href="about.html">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <section class="home-hero" aria-label="서비스 소개">
+        <span class="home-hero-badge">회원가입 없음 · 100% 브라우저 즉시 계산 · 매일 시그널 자동 업데이트</span>
+        <h1>미국주식·ETF 투자자를 위한<br>필수 무료 계산기 &amp; 시그널 허브</h1>
+        <p>
+          해외주식 양도소득세 절세 시뮬레이션부터 물타기·목표 평단가 역산, 미국 배당 ETF DRIP 복리 계산,
+          매일 아침 업데이트되는 QQQ·QLD 추가매수 시그널까지 한 번에 확인하세요.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="tax.html">양도세 바로 계산하기</a>
+          <a class="btn btn-outline-light" href="qld-signal.html">오늘의 QLD 시그널 보기</a>
+        </div>
+      </section>
+
+      <!-- 오늘의 QLD 추가매수 시그널 요약 위젯 -->
+      <section class="signal-banner" aria-labelledby="home-signal-title">
+        <div class="signal-banner-top">
+          <div class="signal-banner-title">
+            <h2 id="home-signal-title">오늘의 QLD / QQQ 추가매수 시그널</h2>
+            <span id="home-signal-badge" class="badge badge-neutral">불러오는 중...</span>
+          </div>
+          <div class="flex-between">
+            <span id="home-signal-updated" class="signal-meta">최신 미국 장 마감 기준</span>
+            <a class="btn btn-secondary btn-sm" href="qld-signal.html">상세 분석 &amp; 시뮬레이터 →</a>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="home-signal-kpis">
+          <div class="kpi-card">
+            <div class="kpi-label">QQQ 종가 · 이동평균</div>
+            <div class="kpi-value num" id="kpi-qqq">-</div>
+            <div class="kpi-sub" id="kpi-qqq-sub">데이터 확인 중</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">VIX 변동성 지수</div>
+            <div class="kpi-value num" id="kpi-vix">-</div>
+            <div class="kpi-sub" id="kpi-vix-sub">기준: 20 이상</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">CNN 공포·탐욕 지수</div>
+            <div class="kpi-value num" id="kpi-fg">-</div>
+            <div class="kpi-sub" id="kpi-fg-sub">기준: 45 이하 (Fear)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">QQQ RSI(14)</div>
+            <div class="kpi-value num" id="kpi-rsi">-</div>
+            <div class="kpi-sub" id="kpi-rsi-sub">기준: 40 이하</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4대 핵심 계산기 카드 -->
+      <div class="section-header">
+        <h2>핵심 미국주식 계산기 &amp; 투자 도구</h2>
+        <p>입력 즉시 실시간으로 결과가 반영됩니다.</p>
+      </div>
+
+      <section class="tool-grid" aria-label="도구 목록">
+        <a class="tool-card" href="tax.html">
+          <div>
+            <div class="tool-card-head">
+              <div class="tool-icon">₩</div>
+              <span class="tool-tag">기본공제 250만 · 22%</span>
+            </div>
+            <h3>해외주식 양도소득세 계산기</h3>
+            <p>
+              원화 직접 입력 또는 달러+환율 입력으로 양도소득세(20%)와 지방소득세(2%)를 자동 산출합니다.
+              타 종목 손익통산과 세금을 0원으로 만드는 연내 손실 실현 규모까지 바로 확인하세요.
+            </p>
+          </div>
+          <span class="tool-card-link">계산기 열기 →</span>
+        </a>
+
+        <a class="tool-card" href="average.html">
+          <div>
+            <div class="tool-card-head">
+              <div class="tool-icon green">÷</div>
+              <span class="tool-tag">물타기 · 목표가 역산</span>
+            </div>
+            <h3>미국주식 물타기 · 평단가 계산기</h3>
+            <p>
+              추가 매수 수량 또는 투자금에 따른 신규 평단가와 본전 회복 필요 상승률(%)을 즉시 계산합니다.
+              원하는 목표 평단가를 맞추려면 현재가에 얼마를 더 사야 하는지 역산 기능도 제공합니다.
+            </p>
+          </div>
+          <span class="tool-card-link">계산기 열기 →</span>
+        </a>
+
+        <a class="tool-card" href="dividend.html">
+          <div>
+            <div class="tool-card-head">
+              <div class="tool-icon indigo">%</div>
+              <span class="tool-tag">배당세 15% · DRIP 비교</span>
+            </div>
+            <h3>미국 ETF 배당금 · 복리 계산기</h3>
+            <p>
+              SCHD, JEPI, VOO 등 미국 배당 ETF 적립식 투자 시 배당 재투자(DRIP) ON/OFF 차이를
+              1~30년 차트와 연도별 세후 월배당금 테이블로 한눈에 비교해 보세요.
+            </p>
+          </div>
+          <span class="tool-card-link">계산기 열기 →</span>
+        </a>
+
+        <a class="tool-card" href="qld-signal.html">
+          <div>
+            <div class="tool-card-head">
+              <div class="tool-icon amber">⚡</div>
+              <span class="tool-tag">4대 지표 자동 체크</span>
+            </div>
+            <h3>QLD / QQQ 추가매수 시그널 체커</h3>
+            <p>
+              QQQ 60·120·200일 이동평균선, VIX 20 이상, CNN 공포·탐욕 지수 45 이하, Wilder RSI(14) 40 이하 등
+              4가지 과매도·공포 조건 충족 여부를 매일 자동 집계하고 수동 시뮬레이션도 지원합니다.
+            </p>
+          </div>
+          <span class="tool-card-link">시그널 확인하기 →</span>
+        </a>
+      </section>
+
+      <!-- ADSENSE_SLOT: 구글 애드센스 승인 후 아래 placeholder를 <ins class="adsbygoogle"> 코드로 교체하세요 -->
+      <div class="ad-slot" aria-label="광고 영역">
+        <span class="ad-slot-label">Sponsored</span>
+        <span>AdSense 반응형 광고 슬롯 (배포 시 pub-ID 및 슬롯 코드 삽입 위치)</span>
+      </div>
+
+      <!-- 서비스 신뢰성 및 활용 가이드 -->
+      <section class="card content-section prose" aria-labelledby="hub-guide-title">
+        <h2 id="hub-guide-title">서학툴즈를 활용하면 좋은 이유</h2>
+        <p>
+          미국주식과 ETF 투자를 이어가다 보면 매수 시점 판단부터 분할매수 평단가 관리, 연말 해외주식 양도소득세 절세,
+          장기 배당 복리 계획까지 반복적인 숫자 계산이 필요합니다. 서학툴즈는 복잡한 엑셀 수식 없이 모바일과 PC 어디서나
+          빠르고 정확하게 투자 숫자를 점검할 수 있도록 설계된 한국어 무료 웹 도구입니다.
+        </p>
+        <ul>
+          <li><strong>개인정보 보호 우선:</strong> 서버나 데이터베이스 없이 브라우저에서 직접 계산하므로 입력한 수익금·보유 수량이 외부에 저장되지 않습니다.</li>
+          <li><strong>한국 세법·투자 환경 반영:</strong> 해외주식 양도소득세 연 250만 원 기본공제와 22% 세율, 미국 배당 원천징수세 15%, 원화/달러 환산 기능을 기본 지원합니다.</li>
+          <li><strong>매일 자동 업데이트되는 시장 지표:</strong> 미국 증시 마감 직후(화~토 오전 7시 KST) Yahoo Finance와 CNN 공포·탐욕 지수 데이터를 자동 수집해 시그널을 갱신합니다.</li>
+        </ul>
+
+        <h3>자주 묻는 질문 (FAQ)</h3>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>QLD / QQQ 시그널 데이터는 언제 업데이트되나요?</summary>
+            <div class="faq-answer">
+              미국 정규장 마감 이후인 매주 화요일~토요일 오전 7시(한국시간, KST)에 자동 파이프라인이 QQQ 종가·이동평균선·RSI(14), VIX, CNN 공포·탐욕 지수를 갱신합니다. 미국 휴장일에는 직전 거래일 데이터가 유지됩니다.
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>계산 결과를 실제 세무 신고나 매매 기준으로 그대로 사용해도 되나요?</summary>
+            <div class="faq-answer">
+              본 도구는 투자 계획과 세금 추산을 돕기 위한 참고용 계산기입니다. 실제 해외주식 양도소득세 신고 시에는 증권사에서 발급하는 결제일 기준 매매손익 내역서(선입선출/이동평균법, 기준환율, 실제 수수료 반영)를 반드시 확인하셔야 합니다.
+            </div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">서학툴즈 (US Stock Tools)</div>
+          <p class="footer-desc">한국 미국주식·ETF 투자자를 위한 무료 정적 계산기 및 시장 지표 도구 모음입니다.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">무료 투자 도구</h3>
+          <ul class="footer-links">
+            <li><a href="tax.html">해외주식 양도소득세 계산기</a></li>
+            <li><a href="average.html">미국주식 물타기 · 평단가 계산기</a></li>
+            <li><a href="dividend.html">미국 ETF 배당금 · 복리 계산기</a></li>
+            <li><a href="qld-signal.html">QLD / QQQ 추가매수 시그널 체커</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">사이트 정보 &amp; 정책</h3>
+          <ul class="footer-links">
+            <li><a href="about.html">사이트 소개 · 데이터 출처</a></li>
+            <li><a href="privacy.html">개인정보처리방침</a></li>
+            <li><a href="terms.html">이용약관 및 투자 면책 조항</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    (function () {
+      var UI = window.USStockUI;
+      if (!UI) return;
+
+      UI.loadSignalData()
+        .then(function (data) {
+          var badge = document.getElementById('home-signal-badge');
+          var updated = document.getElementById('home-signal-updated');
+          var qqq = data.qqq || {};
+          var vix = data.vix || {};
+          var fg = data.fear_and_greed || {};
+          var conds = data.conditions || [];
+
+          if (badge) {
+            badge.className = UI.getSignalBadgeClass(data.signal_level);
+            badge.textContent = (data.signal_label_ko || '관망') + ' (' + data.met_count + '/4 충족)';
+          }
+          if (updated) {
+            updated.textContent = '업데이트: ' + (data.updated_at_kst || data.updated_at || '-');
+          }
+
+          var kpiCards = document.querySelectorAll('#home-signal-kpis .kpi-card');
+          var map = {};
+          conds.forEach(function (c) { map[c.id] = c; });
+
+          var qqqEl = document.getElementById('kpi-qqq');
+          var qqqSub = document.getElementById('kpi-qqq-sub');
+          if (qqqEl && qqq.price != null) {
+            qqqEl.textContent = UI.formatUSD(qqq.price, 2);
+            var chg = qqq.change_pct != null ? ' (' + UI.formatPercent(qqq.change_pct, 2, true) + ')' : '';
+            qqqSub.textContent = (map.qqq_ma ? map.qqq_ma.detail : '') + chg;
+            if (map.qqq_ma && map.qqq_ma.met && kpiCards[0]) kpiCards[0].classList.add('is-met');
+          }
+
+          var vixEl = document.getElementById('kpi-vix');
+          var vixSub = document.getElementById('kpi-vix-sub');
+          if (vixEl && vix.value != null) {
+            vixEl.textContent = Number(vix.value).toFixed(2);
+            vixSub.textContent = map.vix && map.vix.met ? '충족 (20 이상)' : '미충족 (20 미만)';
+            if (map.vix && map.vix.met && kpiCards[1]) kpiCards[1].classList.add('is-met');
+          }
+
+          var fgEl = document.getElementById('kpi-fg');
+          var fgSub = document.getElementById('kpi-fg-sub');
+          if (fgEl) {
+            if (fg.score != null) {
+              fgEl.textContent = Number(fg.score).toFixed(1);
+              fgSub.textContent = (fg.rating_ko || fg.rating || '') + (map.fear_greed && map.fear_greed.met ? ' · 충족' : ' · 미충족');
+              if (map.fear_greed && map.fear_greed.met && kpiCards[2]) kpiCards[2].classList.add('is-met');
+            } else {
+              fgEl.textContent = 'N/A';
+              fgSub.textContent = '일시 조회 불가';
+            }
+          }
+
+          var rsiEl = document.getElementById('kpi-rsi');
+          var rsiSub = document.getElementById('kpi-rsi-sub');
+          if (rsiEl && qqq.rsi14 != null) {
+            rsiEl.textContent = Number(qqq.rsi14).toFixed(2);
+            rsiSub.textContent = map.rsi14 && map.rsi14.met ? '충족 (40 이하)' : '미충족 (40 초과)';
+            if (map.rsi14 && map.rsi14.met && kpiCards[3]) kpiCards[3].classList.add('is-met');
+          }
+        })
+        .catch(function () {
+          var badge = document.getElementById('home-signal-badge');
+          if (badge) {
+            badge.className = 'badge badge-watch';
+            badge.textContent = '데이터 로드 대기 (로컬 서버 필요)';
+          }
+        });
+    })();
+  </script>
+</body>
+</html>

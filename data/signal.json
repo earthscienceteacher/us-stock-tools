@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T02:26:44Z",
-  "updated_at_kst": "2026-12-30 11:26 KST",
+  "updated_at": "2026-12-31T02:09:32Z",
+  "updated_at_kst": "2026-12-31 11:09 KST",
   "etf_order": [
     "QLD",
     "SCHD",
@@ -8,21 +8,24 @@
   ],
   "summary": {
     "total_etfs": 3,
-    "buy_count": 0,
-    "buy_etfs": []
+    "buy_count": 2,
+    "buy_etfs": [
+      "QLD",
+      "SCHG"
+    ]
   },
   "vix": {
-    "value": 15.55,
-    "previous_close": 15.43,
-    "change_pct": 0.78,
-    "date": "2026-12-29"
+    "value": 16.82,
+    "previous_close": 15.55,
+    "change_pct": 8.17,
+    "date": "2026-12-30"
   },
   "fear_and_greed": {
-    "score": 49.17,
-    "rating": "neutral",
-    "rating_ko": "중립",
-    "previous_close": 52.29,
-    "timestamp": "2026-12-29T23:59:46+00:00",
+    "score": 44.43,
+    "rating": "fear",
+    "rating_ko": "공포",
+    "previous_close": 49.17,
+    "timestamp": "2026-12-30T23:59:53+00:00",
     "source_status": "live"
   },
   "etfs": {
@@ -35,20 +38,20 @@
       "strategy_title": "변동성·공포 역발상 전략",
       "role_ko": "나스닥100 2배 레버리지 (QQQ 기준)",
       "description_ko": "2배 레버리지 변동성 끌림을 피하기 위해 기초지수 QQQ 이평선·RSI와 시장 공포 지표(VIX·공포탐욕)를 결합해 패닉 조정장을 포착합니다.",
-      "price": 678.67,
-      "previous_close": 680.84,
-      "change_pct": -0.32,
-      "date": "2026-12-28",
-      "sma60": 684.36,
-      "sma120": 699.62,
-      "sma200": 688.96,
+      "price": 674.72,
+      "previous_close": 678.67,
+      "change_pct": -0.58,
+      "date": "2026-12-29",
+      "sma60": 683.11,
+      "sma120": 699.21,
+      "sma200": 689.36,
       "below_sma60": true,
       "below_sma120": true,
       "below_sma200": true,
       "below_ma_count": 3,
       "high_52w": 762.86,
-      "drawdown_52w_pct": -11.04,
-      "rsi14": 55.7,
+      "drawdown_52w_pct": -11.55,
+      "rsi14": 54.03,
       "sample_days": 500,
       "conditions": [
         {
@@ -65,35 +68,35 @@
           "chip_label": "VIX",
           "title": "VIX 공포지수 20 이상",
           "rule": "VIX ≥ 20",
-          "current_value": "15.55",
+          "current_value": "16.82",
           "met": false,
-          "detail": "VIX 15.55 (안정 구간 < 20)"
+          "detail": "VIX 16.82 (안정 구간 < 20)"
         },
         {
           "id": "fear_greed",
           "chip_label": "공탐",
           "title": "CNN 공포·탐욕 지수 Fear 구간",
           "rule": "Fear & Greed ≤ 45",
-          "current_value": "49.2",
-          "met": false,
-          "detail": "점수 49.2 (45 초과)"
+          "current_value": "44.4",
+          "met": true,
+          "detail": "점수 44.4 (Fear 구간 ≤ 45)"
         },
         {
           "id": "rsi14",
           "chip_label": "RSI",
           "title": "QQQ RSI(14) 40 이하",
           "rule": "Wilder RSI(14) ≤ 40",
-          "current_value": "55.70",
+          "current_value": "54.03",
           "met": false,
-          "detail": "RSI(14) 55.70 (40 초과)"
+          "detail": "RSI(14) 54.03 (40 초과)"
         }
       ],
-      "met_count": 1,
+      "met_count": 2,
       "threshold": 2,
-      "signal": false,
-      "signal_code": "HOLD",
-      "signal_level": "watch",
-      "signal_label_ko": "관망 · 주의 구간"
+      "signal": true,
+      "signal_code": "BUY",
+      "signal_level": "buy",
+      "signal_label_ko": "추가매수 시그널"
     },
     "SCHD": {
       "id": "SCHD",
@@ -104,20 +107,20 @@
       "strategy_title": "배당수익률·저평가 가치 전략",
       "role_ko": "미국 우량 배당성장 100종목",
       "description_ko": "방어적 배당성장 ETF 특성에 맞춰 TTM 배당수익률 상단(3.7%+), 200일 장기 이평선 하회, 52주 고점 대비 -7% 조정, RSI 과매도를 종합 평가합니다.",
-      "price": 34.93,
-      "previous_close": 34.82,
-      "change_pct": 0.32,
-      "date": "2026-12-28",
-      "sma60": 34.7,
-      "sma120": 34.26,
-      "sma200": 33.19,
+      "price": 34.97,
+      "previous_close": 34.93,
+      "change_pct": 0.11,
+      "date": "2026-12-29",
+      "sma60": 34.74,
+      "sma120": 34.28,
+      "sma200": 33.21,
       "below_sma60": false,
       "below_sma120": false,
       "below_sma200": false,
       "below_ma_count": 0,
       "high_52w": 36.38,
-      "drawdown_52w_pct": -3.99,
-      "rsi14": 54.26,
+      "drawdown_52w_pct": -3.88,
+      "rsi14": 54.74,
       "sample_days": 500,
       "conditions": [
         {
@@ -125,36 +128,36 @@
           "chip_label": "배당률",
           "title": "TTM 배당수익률 3.7% 이상",
           "rule": "최근 1년 배당수익률 ≥ 3.7%",
-          "current_value": "3.03%",
+          "current_value": "3.02%",
           "met": false,
-          "detail": "TTM 배당률 3.03% (3.7% 미만)"
+          "detail": "TTM 배당률 3.02% (3.7% 미만)"
         },
         {
           "id": "sma200",
           "chip_label": "200일선",
           "title": "SCHD 200일 이동평균선 하회",
           "rule": "종가 < 200일선 (장기 평균 저평가)",
-          "current_value": "+5.25%",
+          "current_value": "+5.31%",
           "met": false,
-          "detail": "200일선($33.19) 대비 +5.25% 상회"
+          "detail": "200일선($33.21) 대비 +5.31% 상회"
         },
         {
           "id": "drawdown_52w",
           "chip_label": "고점낙폭",
           "title": "52주 고점 대비 -7% 이상 조정",
           "rule": "52주 고점 대비 낙폭 ≤ -7.0%",
-          "current_value": "-3.99%",
+          "current_value": "-3.88%",
           "met": false,
-          "detail": "52주 고점 대비 -3.99% (-7% 미달)"
+          "detail": "52주 고점 대비 -3.88% (-7% 미달)"
         },
         {
           "id": "rsi14",
           "chip_label": "RSI",
           "title": "SCHD RSI(14) 40 이하",
           "rule": "Wilder RSI(14) ≤ 40",
-          "current_value": "54.26",
+          "current_value": "54.74",
           "met": false,
-          "detail": "RSI(14) 54.26 (40 초과)"
+          "detail": "RSI(14) 54.74 (40 초과)"
         }
       ],
       "met_count": 0,
@@ -165,7 +168,7 @@
       "signal_label_ko": "관망 · 중립 구간",
       "ttm_dividend": 1.057,
       "ttm_dividend_count": 4,
-      "ttm_yield_pct": 3.03
+      "ttm_yield_pct": 3.02
     },
     "SCHG": {
       "id": "SCHG",
@@ -176,20 +179,20 @@
       "strategy_title": "대형 성장주 추세 눌림목 전략",
       "role_ko": "미국 대형 성장주 1배 코어",
       "description_ko": "장기 우상향 성장주 1배 ETF 특성에 맞춰 60/120일 중기 이평선 눌림, 52주 고점 대비 -10% 조정, 시장 공포 구간, RSI 42 이하 진입을 포착합니다.",
-      "price": 33.64,
-      "previous_close": 33.76,
-      "change_pct": -0.36,
-      "date": "2026-12-28",
-      "sma60": 33.93,
-      "sma120": 34.53,
-      "sma200": 33.76,
+      "price": 33.44,
+      "previous_close": 33.64,
+      "change_pct": -0.59,
+      "date": "2026-12-29",
+      "sma60": 33.88,
+      "sma120": 34.52,
+      "sma200": 33.78,
       "below_sma60": true,
       "below_sma120": true,
       "below_sma200": true,
       "below_ma_count": 3,
       "high_52w": 37.1,
-      "drawdown_52w_pct": -9.33,
-      "rsi14": 56.13,
+      "drawdown_52w_pct": -9.87,
+      "rsi14": 54.27,
       "sample_days": 500,
       "conditions": [
         {
@@ -206,52 +209,52 @@
           "chip_label": "고점낙폭",
           "title": "52주 고점 대비 -10% 이상 조정",
           "rule": "52주 고점 대비 낙폭 ≤ -10.0%",
-          "current_value": "-9.33%",
+          "current_value": "-9.87%",
           "met": false,
-          "detail": "52주 고점 대비 -9.33% (-10% 미달)"
+          "detail": "52주 고점 대비 -9.87% (-10% 미달)"
         },
         {
           "id": "fear_greed",
           "chip_label": "공탐",
           "title": "CNN 공포·탐욕 지수 Fear 구간",
           "rule": "Fear & Greed ≤ 45",
-          "current_value": "49.2",
-          "met": false,
-          "detail": "점수 49.2 (45 초과)"
+          "current_value": "44.4",
+          "met": true,
+          "detail": "점수 44.4 (Fear 구간 ≤ 45)"
         },
         {
           "id": "rsi14",
           "chip_label": "RSI",
           "title": "SCHG RSI(14) 42 이하",
           "rule": "Wilder RSI(14) ≤ 42",
-          "current_value": "56.13",
+          "current_value": "54.27",
           "met": false,
-          "detail": "RSI(14) 56.13 (42 초과)"
+          "detail": "RSI(14) 54.27 (42 초과)"
         }
       ],
-      "met_count": 1,
+      "met_count": 2,
       "threshold": 2,
-      "signal": false,
-      "signal_code": "HOLD",
-      "signal_level": "watch",
-      "signal_label_ko": "관망 · 주의 구간"
+      "signal": true,
+      "signal_code": "BUY",
+      "signal_level": "buy",
+      "signal_label_ko": "추가매수 시그널"
     }
   },
   "qqq": {
-    "price": 678.67,
-    "previous_close": 680.84,
-    "change_pct": -0.32,
-    "date": "2026-12-28",
-    "sma60": 684.36,
-    "sma120": 699.62,
-    "sma200": 688.96,
+    "price": 674.72,
+    "previous_close": 678.67,
+    "change_pct": -0.58,
+    "date": "2026-12-29",
+    "sma60": 683.11,
+    "sma120": 699.21,
+    "sma200": 689.36,
     "below_sma60": true,
     "below_sma120": true,
     "below_sma200": true,
     "below_ma_count": 3,
     "high_52w": 762.86,
-    "drawdown_52w_pct": -11.04,
-    "rsi14": 55.7,
+    "drawdown_52w_pct": -11.55,
+    "rsi14": 54.03,
     "sample_days": 500
   },
   "conditions": [
@@ -269,33 +272,33 @@
       "chip_label": "VIX",
       "title": "VIX 공포지수 20 이상",
       "rule": "VIX ≥ 20",
-      "current_value": "15.55",
+      "current_value": "16.82",
       "met": false,
-      "detail": "VIX 15.55 (안정 구간 < 20)"
+      "detail": "VIX 16.82 (안정 구간 < 20)"
     },
     {
       "id": "fear_greed",
       "chip_label": "공탐",
       "title": "CNN 공포·탐욕 지수 Fear 구간",
       "rule": "Fear & Greed ≤ 45",
-      "current_value": "49.2",
-      "met": false,
-      "detail": "점수 49.2 (45 초과)"
+      "current_value": "44.4",
+      "met": true,
+      "detail": "점수 44.4 (Fear 구간 ≤ 45)"
     },
     {
       "id": "rsi14",
       "chip_label": "RSI",
       "title": "QQQ RSI(14) 40 이하",
       "rule": "Wilder RSI(14) ≤ 40",
-      "current_value": "55.70",
+      "current_value": "54.03",
       "met": false,
-      "detail": "RSI(14) 55.70 (40 초과)"
+      "detail": "RSI(14) 54.03 (40 초과)"
     }
   ],
-  "met_count": 1,
+  "met_count": 2,
   "threshold": 2,
-  "signal": false,
-  "signal_code": "HOLD",
-  "signal_level": "watch",
-  "signal_label_ko": "관망 · 주의 구간"
+  "signal": true,
+  "signal_code": "BUY",
+  "signal_level": "buy",
+  "signal_label_ko": "추가매수 시그널"
 }
